@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081d24">
+  <meta name="description" content="Explore real frames from Boujie Black’s Zanzibar trip, from Stone Town to the open water.">
+  <title>Photo gallery | Boujie Black</title>
+  <link rel="icon" type="image/png" href="assets/its-boujie.png">
+  <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="motion.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top" class="gallery-page">
+  <div class="route-veil" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="intro" id="intro" hidden>
+    <div class="intro__mark" aria-hidden="true"><img src="assets/its-boujie.png" alt="" width="74" height="74"></div>
+    <button class="intro__skip" id="skip-intro" type="button">Skip intro</button>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Boujie Black home">
+        <img src="assets/its-boujie.png" alt="" width="40" height="40">
+        <span>Boujie Black</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+        <svg class="menu-toggle__symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="menu-toggle__lines" d="M5 8h14M5 12h14M5 16h14"/><path class="menu-toggle__close" d="m6 6 12 12M18 6 6 18"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#music"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17V6l11-2v11M9 17c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></svg>Music</a>
+        <a href="index.html#zanzibar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17h18l-3 4H6l-3-4Zm10-14v11m-2-9-6 9h6m4-7 5 7h-5"/></svg>Zanzibar</a>
+        <a href="index.html#challenge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7c3-4 6 4 9 0s6-4 9 0M3 12c3-4 6 4 9 0s6-4 9 0M3 17c3-4 6 4 9 0s6-4 9 0"/></svg>Challenge</a>
+        <a href="gallery.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>Gallery</a>
+        <a class="nav-join" href="index.html#community"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Join the list</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="gallery-intro" aria-labelledby="gallery-title">
+      <div class="gallery-intro__body section-wrap">
+        <h1 id="gallery-title"><span>Zanzibar in</span> <em>frames.</em></h1>
+        <p>106 moments from Boujie Black’s Zanzibar footage.</p>
+        <div class="gallery-intro__actions">
+          <a class="button button--gold" href="#photos">Browse photos</a>
+          <a class="button button--outline" href="#campaign-art">Campaign art</a>
+        </div>
+      </div>
+      <picture class="gallery-intro__photo">
+        <source media="(max-width: 820px)" srcset="assets/gallery/156.webp" width="864" height="1536">
+        <img src="assets/gallery/088.webp" width="1536" height="864" alt="Moments along the Zanzibar coast" fetchpriority="high">
+      </picture>
+    </section>
+
+    <section class="gallery-section section-wrap" id="photos" aria-labelledby="photos-title">
+      <h2 id="photos-title">The Zanzibar gallery</h2>
+      <div class="gallery-toolbar">
+        <div class="gallery-filters" data-gallery-controls role="group" aria-label="Filter photos" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="street" aria-pressed="false">Stone Town & streets</button>
+          <button type="button" data-filter="coast" aria-pressed="false">Coast & water</button>
+          <button type="button" data-filter="people" aria-pressed="false">People & moments</button>
+          <button type="button" data-filter="night" aria-pressed="false">After dark</button>
+        </div>
+        <p aria-live="polite" class="gallery-status" data-gallery-status>106 photos</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/141.webp" aria-label="Enlarge Under the Stone Town beams" data-photo data-photo-group="footage">
+            <img src="assets/gallery/141-thumb.webp" width="864" height="1536" alt="Under the Stone Town beams" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Under the Stone Town beams</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/156.webp" aria-label="Enlarge Fishing boats beyond the palms" data-photo data-photo-group="footage">
+            <img src="assets/gallery/156-thumb.webp" width="864" height="1536" alt="Fishing boats beyond the palms" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Fishing boats beyond the palms</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/023.webp" aria-label="Enlarge Around the fire" data-photo data-photo-group="footage">
+            <img src="assets/gallery/023-thumb.webp" width="1536" height="864" alt="Around the fire" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Around the fire</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/118.webp" aria-label="Enlarge Along the covered market lane" data-photo data-photo-group="footage">
+            <img src="assets/gallery/118-thumb.webp" width="864" height="1536" alt="Along the covered market lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Along the covered market lane</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/089.webp" aria-label="Enlarge The Kendwa human pyramid" data-photo data-photo-group="footage">
+            <img src="assets/gallery/089-thumb.webp" width="864" height="1536" alt="The Kendwa human pyramid" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The Kendwa human pyramid</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/206.webp" aria-label="Enlarge Dancing together on deck" data-photo data-photo-group="footage">
+            <img src="assets/gallery/206-thumb.webp" width="864" height="1536" alt="Dancing together on deck" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Dancing together on deck</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/163.webp" aria-label="Enlarge The stone fort walls" data-photo data-photo-group="footage">
+            <img src="assets/gallery/163-thumb.webp" width="1536" height="864" alt="The stone fort walls" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The stone fort walls</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/034.webp" aria-label="Enlarge A welcome among the baskets" data-photo data-photo-group="footage">
+            <img src="assets/gallery/034-thumb.webp" width="864" height="1536" alt="A welcome among the baskets" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A welcome among the baskets</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/145.webp" aria-label="Enlarge Fire over the sand" data-photo data-photo-group="footage">
+            <img src="assets/gallery/145-thumb.webp" width="864" height="1536" alt="Fire over the sand" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Fire over the sand</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/038.webp" aria-label="Enlarge A doorway into the workshop" data-photo data-photo-group="footage">
+            <img src="assets/gallery/038-thumb.webp" width="864" height="1536" alt="A doorway into the workshop" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A doorway into the workshop</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/090.webp" aria-label="Enlarge An open stretch of beach" data-photo data-photo-group="footage">
+            <img src="assets/gallery/090-thumb.webp" width="864" height="1536" alt="An open stretch of beach" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>An open stretch of beach</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/104.webp" aria-label="Enlarge Evening light along the veranda" data-photo data-photo-group="footage">
+            <img src="assets/gallery/104-thumb.webp" width="864" height="1536" alt="Evening light along the veranda" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Evening light along the veranda</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/004.webp" aria-label="Enlarge Painted artwork outside a shop" data-photo data-photo-group="footage">
+            <img src="assets/gallery/004-thumb.webp" width="864" height="1536" alt="Painted artwork outside a shop" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Painted artwork outside a shop</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/005.webp" aria-label="Enlarge A quiet road through the village" data-photo data-photo-group="footage">
+            <img src="assets/gallery/005-thumb.webp" width="1152" height="1536" alt="A quiet road through the village" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A quiet road through the village</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/006.webp" aria-label="Enlarge Dancing in the number 66 jersey" data-photo data-photo-group="footage">
+            <img src="assets/gallery/006-thumb.webp" width="864" height="1536" alt="Dancing in the number 66 jersey" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Dancing in the number 66 jersey</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/010.webp" aria-label="Enlarge Inside the green tuk-tuk" data-photo data-photo-group="footage">
+            <img src="assets/gallery/010-thumb.webp" width="864" height="1536" alt="Inside the green tuk-tuk" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Inside the green tuk-tuk</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/011.webp" aria-label="Enlarge Stepping up to the tuk-tuk" data-photo data-photo-group="footage">
+            <img src="assets/gallery/011-thumb.webp" width="864" height="1536" alt="Stepping up to the tuk-tuk" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Stepping up to the tuk-tuk</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/012.webp" aria-label="Enlarge Palm shadows on the lane" data-photo data-photo-group="footage">
+            <img src="assets/gallery/012-thumb.webp" width="864" height="1536" alt="Palm shadows on the lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Palm shadows on the lane</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/014.webp" aria-label="Enlarge Beside a thatched roof" data-photo data-photo-group="footage">
+            <img src="assets/gallery/014-thumb.webp" width="864" height="1536" alt="Beside a thatched roof" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Beside a thatched roof</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/015.webp" aria-label="Enlarge Walking past the roadside roofs" data-photo data-photo-group="footage">
+            <img src="assets/gallery/015-thumb.webp" width="864" height="1536" alt="Walking past the roadside roofs" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Walking past the roadside roofs</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/017.webp" aria-label="Enlarge Two walkers on the village road" data-photo data-photo-group="footage">
+            <img src="assets/gallery/017-thumb.webp" width="864" height="1536" alt="Two walkers on the village road" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Two walkers on the village road</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/018.webp" aria-label="Enlarge Dancing under the market roof" data-photo data-photo-group="footage">
+            <img src="assets/gallery/018-thumb.webp" width="864" height="1536" alt="Dancing under the market roof" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Dancing under the market roof</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/021.webp" aria-label="Enlarge The fire ring up close" data-photo data-photo-group="footage">
+            <img src="assets/gallery/021-thumb.webp" width="864" height="1536" alt="The fire ring up close" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The fire ring up close</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/022.webp" aria-label="Enlarge Drumming beside the fire" data-photo data-photo-group="footage">
+            <img src="assets/gallery/022-thumb.webp" width="864" height="1536" alt="Drumming beside the fire" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Drumming beside the fire</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/025.webp" aria-label="Enlarge Through the gathering" data-photo data-photo-group="footage">
+            <img src="assets/gallery/025-thumb.webp" width="864" height="1536" alt="Through the gathering" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Through the gathering</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/028.webp" aria-label="Enlarge At the Jambiani sign" data-photo data-photo-group="footage">
+            <img src="assets/gallery/028-thumb.webp" width="864" height="1536" alt="At the Jambiani sign" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>At the Jambiani sign</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/031.webp" aria-label="Enlarge Buildings beyond the roadside brush" data-photo data-photo-group="footage">
+            <img src="assets/gallery/031-thumb.webp" width="864" height="1536" alt="Buildings beyond the roadside brush" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Buildings beyond the roadside brush</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/032.webp" aria-label="Enlarge Meeting the market vendors" data-photo data-photo-group="footage">
+            <img src="assets/gallery/032-thumb.webp" width="864" height="1536" alt="Meeting the market vendors" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Meeting the market vendors</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/033.webp" aria-label="Enlarge Handwoven hats overhead" data-photo data-photo-group="footage">
+            <img src="assets/gallery/033-thumb.webp" width="864" height="1536" alt="Handwoven hats overhead" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Handwoven hats overhead</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/035.webp" aria-label="Enlarge A stall lined with woven goods" data-photo data-photo-group="footage">
+            <img src="assets/gallery/035-thumb.webp" width="1536" height="864" alt="A stall lined with woven goods" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A stall lined with woven goods</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/036.webp" aria-label="Enlarge Thatched buildings by the road" data-photo data-photo-group="footage">
+            <img src="assets/gallery/036-thumb.webp" width="864" height="1536" alt="Thatched buildings by the road" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Thatched buildings by the road</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/037.webp" aria-label="Enlarge Inside the wood-paneled showroom" data-photo data-photo-group="footage">
+            <img src="assets/gallery/037-thumb.webp" width="864" height="1536" alt="Inside the wood-paneled showroom" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Inside the wood-paneled showroom</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/039.webp" aria-label="Enlarge Behind the counter" data-photo data-photo-group="footage">
+            <img src="assets/gallery/039-thumb.webp" width="864" height="1536" alt="Behind the counter" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Behind the counter</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/040.webp" aria-label="Enlarge Woven goods along the shopfront" data-photo data-photo-group="footage">
+            <img src="assets/gallery/040-thumb.webp" width="864" height="1536" alt="Woven goods along the shopfront" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Woven goods along the shopfront</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/041.webp" aria-label="Enlarge A palm-lined road" data-photo data-photo-group="footage">
+            <img src="assets/gallery/041-thumb.webp" width="864" height="1536" alt="A palm-lined road" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A palm-lined road</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/042.webp" aria-label="Enlarge Outside the Shanga shop" data-photo data-photo-group="footage">
+            <img src="assets/gallery/042-thumb.webp" width="864" height="1536" alt="Outside the Shanga shop" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Outside the Shanga shop</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/043.webp" aria-label="Enlarge Artisans at work" data-photo data-photo-group="footage">
+            <img src="assets/gallery/043-thumb.webp" width="864" height="1536" alt="Artisans at work" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Artisans at work</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/044.webp" aria-label="Enlarge Along the row of makers" data-photo data-photo-group="footage">
+            <img src="assets/gallery/044-thumb.webp" width="864" height="1536" alt="Along the row of makers" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Along the row of makers</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/046.webp" aria-label="Enlarge A portrait in purple" data-photo data-photo-group="footage">
+            <img src="assets/gallery/046-thumb.webp" width="864" height="1536" alt="A portrait in purple" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A portrait in purple</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/047.webp" aria-label="Enlarge The group in the sunlit lane" data-photo data-photo-group="footage">
+            <img src="assets/gallery/047-thumb.webp" width="1536" height="864" alt="The group in the sunlit lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The group in the sunlit lane</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/049.webp" aria-label="Enlarge Walking together down the lane" data-photo data-photo-group="footage">
+            <img src="assets/gallery/049-thumb.webp" width="1536" height="864" alt="Walking together down the lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Walking together down the lane</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/052.webp" aria-label="Enlarge The long wooden balcony" data-photo data-photo-group="footage">
+            <img src="assets/gallery/052-thumb.webp" width="1536" height="864" alt="The long wooden balcony" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The long wooden balcony</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/053.webp" aria-label="Enlarge Entering the open market" data-photo data-photo-group="footage">
+            <img src="assets/gallery/053-thumb.webp" width="864" height="1536" alt="Entering the open market" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Entering the open market</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/054.webp" aria-label="Enlarge People passing the stalls" data-photo data-photo-group="footage">
+            <img src="assets/gallery/054-thumb.webp" width="864" height="1536" alt="People passing the stalls" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>People passing the stalls</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/059.webp" aria-label="Enlarge The shaded waterfront stage" data-photo data-photo-group="footage">
+            <img src="assets/gallery/059-thumb.webp" width="864" height="1536" alt="The shaded waterfront stage" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The shaded waterfront stage</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/060.webp" aria-label="Enlarge Steps up to the open pavilion" data-photo data-photo-group="footage">
+            <img src="assets/gallery/060-thumb.webp" width="864" height="1536" alt="Steps up to the open pavilion" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Steps up to the open pavilion</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/062.webp" aria-label="Enlarge An outdoor dance rehearsal" data-photo data-photo-group="footage">
+            <img src="assets/gallery/062-thumb.webp" width="1536" height="864" alt="An outdoor dance rehearsal" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>An outdoor dance rehearsal</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/063.webp" aria-label="Enlarge Under the beach umbrellas" data-photo data-photo-group="footage">
+            <img src="assets/gallery/063-thumb.webp" width="864" height="1536" alt="Under the beach umbrellas" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Under the beach umbrellas</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/064.webp" aria-label="Enlarge Walking between the palms" data-photo data-photo-group="footage">
+            <img src="assets/gallery/064-thumb.webp" width="864" height="1536" alt="Walking between the palms" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Walking between the palms</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/068.webp" aria-label="Enlarge At the turntables" data-photo data-photo-group="footage">
+            <img src="assets/gallery/068-thumb.webp" width="864" height="1536" alt="At the turntables" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>At the turntables</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/070.webp" aria-label="Enlarge Music from the DJ booth" data-photo data-photo-group="footage">
+            <img src="assets/gallery/070-thumb.webp" width="1536" height="864" alt="Music from the DJ booth" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Music from the DJ booth</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/072.webp" aria-label="Enlarge The speaker stack at the beach set" data-photo data-photo-group="footage">
+            <img src="assets/gallery/072-thumb.webp" width="864" height="1536" alt="The speaker stack at the beach set" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The speaker stack at the beach set</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/074.webp" aria-label="Enlarge The sign for Nungwi" data-photo data-photo-group="footage">
+            <img src="assets/gallery/074-thumb.webp" width="864" height="1536" alt="The sign for Nungwi" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The sign for Nungwi</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/082.webp" aria-label="Enlarge The path under floodlights" data-photo data-photo-group="footage">
+            <img src="assets/gallery/082-thumb.webp" width="864" height="1536" alt="The path under floodlights" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The path under floodlights</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/083.webp" aria-label="Enlarge Inside the purple-lit venue" data-photo data-photo-group="footage">
+            <img src="assets/gallery/083-thumb.webp" width="864" height="1536" alt="Inside the purple-lit venue" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Inside the purple-lit venue</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/084.webp" aria-label="Enlarge Crossing the palm garden" data-photo data-photo-group="footage">
+            <img src="assets/gallery/084-thumb.webp" width="864" height="1536" alt="Crossing the palm garden" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Crossing the palm garden</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/085.webp" aria-label="Enlarge Shadows beneath the palms" data-photo data-photo-group="footage">
+            <img src="assets/gallery/085-thumb.webp" width="864" height="1536" alt="Shadows beneath the palms" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Shadows beneath the palms</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/086.webp" aria-label="Enlarge Umbrellas along the shoreline" data-photo data-photo-group="footage">
+            <img src="assets/gallery/086-thumb.webp" width="864" height="1536" alt="Umbrellas along the shoreline" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Umbrellas along the shoreline</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/088.webp" aria-label="Enlarge Acrobats on the beach" data-photo data-photo-group="footage">
+            <img src="assets/gallery/088-thumb.webp" width="1536" height="864" alt="Acrobats on the beach" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Acrobats on the beach</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/091.webp" aria-label="Enlarge Serving drinks at the cabana" data-photo data-photo-group="footage">
+            <img src="assets/gallery/091-thumb.webp" width="864" height="1536" alt="Serving drinks at the cabana" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Serving drinks at the cabana</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/092.webp" aria-label="Enlarge Beyond the shaded lounge" data-photo data-photo-group="footage">
+            <img src="assets/gallery/092-thumb.webp" width="864" height="1536" alt="Beyond the shaded lounge" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Beyond the shaded lounge</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/095.webp" aria-label="Enlarge On the sand at Kendwa Rocks" data-photo data-photo-group="footage">
+            <img src="assets/gallery/095-thumb.webp" width="864" height="1536" alt="On the sand at Kendwa Rocks" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>On the sand at Kendwa Rocks</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/096.webp" aria-label="Enlarge In front of the Zanzibar map" data-photo data-photo-group="footage">
+            <img src="assets/gallery/096-thumb.webp" width="864" height="1536" alt="In front of the Zanzibar map" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>In front of the Zanzibar map</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/097.webp" aria-label="Enlarge A painted map of the island" data-photo data-photo-group="footage">
+            <img src="assets/gallery/097-thumb.webp" width="864" height="1536" alt="A painted map of the island" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A painted map of the island</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/098.webp" aria-label="Enlarge The courtyard beside the map" data-photo data-photo-group="footage">
+            <img src="assets/gallery/098-thumb.webp" width="1536" height="864" alt="The courtyard beside the map" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The courtyard beside the map</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/099.webp" aria-label="Enlarge Walking into the market" data-photo data-photo-group="footage">
+            <img src="assets/gallery/099-thumb.webp" width="864" height="1536" alt="Walking into the market" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Walking into the market</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/100.webp" aria-label="Enlarge Shops beneath the palms" data-photo data-photo-group="footage">
+            <img src="assets/gallery/100-thumb.webp" width="864" height="1536" alt="Shops beneath the palms" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Shops beneath the palms</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/103.webp" aria-label="Enlarge A seat along the veranda" data-photo data-photo-group="footage">
+            <img src="assets/gallery/103-thumb.webp" width="864" height="1536" alt="A seat along the veranda" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A seat along the veranda</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/106.webp" aria-label="Enlarge A wall of handmade jewelry" data-photo data-photo-group="footage">
+            <img src="assets/gallery/106-thumb.webp" width="1536" height="864" alt="A wall of handmade jewelry" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A wall of handmade jewelry</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/108.webp" aria-label="Enlarge A gathering in the shade" data-photo data-photo-group="footage">
+            <img src="assets/gallery/108-thumb.webp" width="864" height="1536" alt="A gathering in the shade" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A gathering in the shade</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/111.webp" aria-label="Enlarge Studying the wall sculptures" data-photo data-photo-group="footage">
+            <img src="assets/gallery/111-thumb.webp" width="864" height="1536" alt="Studying the wall sculptures" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Studying the wall sculptures</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/112.webp" aria-label="Enlarge A path through the trees" data-photo data-photo-group="footage">
+            <img src="assets/gallery/112-thumb.webp" width="864" height="1536" alt="A path through the trees" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A path through the trees</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/113.webp" aria-label="Enlarge A sculpture in the garden" data-photo data-photo-group="footage">
+            <img src="assets/gallery/113-thumb.webp" width="864" height="1536" alt="A sculpture in the garden" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A sculpture in the garden</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/116.webp" aria-label="Enlarge By the Paje road sign" data-photo data-photo-group="footage">
+            <img src="assets/gallery/116-thumb.webp" width="864" height="1536" alt="By the Paje road sign" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>By the Paje road sign</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/117.webp" aria-label="Enlarge At the far end of the market lane" data-photo data-photo-group="footage">
+            <img src="assets/gallery/117-thumb.webp" width="864" height="1536" alt="At the far end of the market lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>At the far end of the market lane</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/121.webp" aria-label="Enlarge Following the afternoon foot traffic" data-photo data-photo-group="footage">
+            <img src="assets/gallery/121-thumb.webp" width="864" height="1536" alt="Following the afternoon foot traffic" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Following the afternoon foot traffic</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/122.webp" aria-label="Enlarge Along the iron balconies" data-photo data-photo-group="footage">
+            <img src="assets/gallery/122-thumb.webp" width="864" height="1536" alt="Along the iron balconies" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Along the iron balconies</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/123.webp" aria-label="Enlarge A walk in the shade" data-photo data-photo-group="footage">
+            <img src="assets/gallery/123-thumb.webp" width="864" height="1536" alt="A walk in the shade" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A walk in the shade</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/126.webp" aria-label="Enlarge A quiet Stone Town alley" data-photo data-photo-group="footage">
+            <img src="assets/gallery/126-thumb.webp" width="864" height="1536" alt="A quiet Stone Town alley" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A quiet Stone Town alley</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/127.webp" aria-label="Enlarge Carved façades along the lane" data-photo data-photo-group="footage">
+            <img src="assets/gallery/127-thumb.webp" width="864" height="1536" alt="Carved façades along the lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Carved façades along the lane</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/128.webp" aria-label="Enlarge An afternoon on the stoop" data-photo data-photo-group="footage">
+            <img src="assets/gallery/128-thumb.webp" width="864" height="1536" alt="An afternoon on the stoop" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>An afternoon on the stoop</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/129.webp" aria-label="Enlarge Looking up at the balcony" data-photo data-photo-group="footage">
+            <img src="assets/gallery/129-thumb.webp" width="864" height="1536" alt="Looking up at the balcony" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Looking up at the balcony</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/133.webp" aria-label="Enlarge Visitors in the narrow street" data-photo data-photo-group="footage">
+            <img src="assets/gallery/133-thumb.webp" width="864" height="1536" alt="Visitors in the narrow street" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Visitors in the narrow street</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/135.webp" aria-label="Enlarge Looking over the market display" data-photo data-photo-group="footage">
+            <img src="assets/gallery/135-thumb.webp" width="864" height="1536" alt="Looking over the market display" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Looking over the market display</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/136.webp" aria-label="Enlarge A game of Bao" data-photo data-photo-group="footage">
+            <img src="assets/gallery/136-thumb.webp" width="864" height="1536" alt="A game of Bao" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A game of Bao</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/137.webp" aria-label="Enlarge Between the carved doorways" data-photo data-photo-group="footage">
+            <img src="assets/gallery/137-thumb.webp" width="864" height="1536" alt="Between the carved doorways" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Between the carved doorways</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/138.webp" aria-label="Enlarge Brass and wood in the showroom" data-photo data-photo-group="footage">
+            <img src="assets/gallery/138-thumb.webp" width="864" height="1536" alt="Brass and wood in the showroom" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Brass and wood in the showroom</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/139.webp" aria-label="Enlarge Turning into the stone lane" data-photo data-photo-group="footage">
+            <img src="assets/gallery/139-thumb.webp" width="864" height="1536" alt="Turning into the stone lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Turning into the stone lane</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/140.webp" aria-label="Enlarge Passing beneath the timber supports" data-photo data-photo-group="footage">
+            <img src="assets/gallery/140-thumb.webp" width="864" height="1536" alt="Passing beneath the timber supports" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Passing beneath the timber supports</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/146.webp" aria-label="Enlarge The fire show from the side" data-photo data-photo-group="footage">
+            <img src="assets/gallery/146-thumb.webp" width="864" height="1536" alt="The fire show from the side" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The fire show from the side</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/148.webp" aria-label="Enlarge A performance in the firelight" data-photo data-photo-group="footage">
+            <img src="assets/gallery/148-thumb.webp" width="864" height="1536" alt="A performance in the firelight" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A performance in the firelight</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/149.webp" aria-label="Enlarge Sparks in front of the stage" data-photo data-photo-group="footage">
+            <img src="assets/gallery/149-thumb.webp" width="864" height="1536" alt="Sparks in front of the stage" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Sparks in front of the stage</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/150.webp" aria-label="Enlarge Plants beneath the woven roof" data-photo data-photo-group="footage">
+            <img src="assets/gallery/150-thumb.webp" width="864" height="1536" alt="Plants beneath the woven roof" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Plants beneath the woven roof</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/151.webp" aria-label="Enlarge A shaded table by the water" data-photo data-photo-group="footage">
+            <img src="assets/gallery/151-thumb.webp" width="864" height="1536" alt="A shaded table by the water" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A shaded table by the water</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/153.webp" aria-label="Enlarge Blue pool beneath the palms" data-photo data-photo-group="footage">
+            <img src="assets/gallery/153-thumb.webp" width="864" height="1536" alt="Blue pool beneath the palms" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Blue pool beneath the palms</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/154.webp" aria-label="Enlarge Reflections outside NIA" data-photo data-photo-group="footage">
+            <img src="assets/gallery/154-thumb.webp" width="864" height="1536" alt="Reflections outside NIA" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Reflections outside NIA</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="night">
+          <a class="photo-link" href="assets/gallery/155.webp" aria-label="Enlarge Behind the illuminated decks" data-photo data-photo-group="footage">
+            <img src="assets/gallery/155-thumb.webp" width="864" height="1536" alt="Behind the illuminated decks" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Behind the illuminated decks</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="coast">
+          <a class="photo-link" href="assets/gallery/157.webp" aria-label="Enlarge Watching the boats from the seawall" data-photo data-photo-group="footage">
+            <img src="assets/gallery/157-thumb.webp" width="864" height="1536" alt="Watching the boats from the seawall" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Watching the boats from the seawall</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/158.webp" aria-label="Enlarge Color across the rooftops" data-photo data-photo-group="footage">
+            <img src="assets/gallery/158-thumb.webp" width="864" height="1536" alt="Color across the rooftops" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Color across the rooftops</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/159.webp" aria-label="Enlarge A closer look at the storefront" data-photo data-photo-group="footage">
+            <img src="assets/gallery/159-thumb.webp" width="864" height="1536" alt="A closer look at the storefront" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A closer look at the storefront</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/164.webp" aria-label="Enlarge A gathering outside in Stone Town" data-photo data-photo-group="footage">
+            <img src="assets/gallery/164-thumb.webp" width="864" height="1536" alt="A gathering outside in Stone Town" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A gathering outside in Stone Town</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="street">
+          <a class="photo-link" href="assets/gallery/165.webp" aria-label="Enlarge Down the street in Stone Town" data-photo data-photo-group="footage">
+            <img src="assets/gallery/165-thumb.webp" width="864" height="1536" alt="Down the street in Stone Town" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Down the street in Stone Town</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/167.webp" aria-label="Enlarge Boujie Black on the boat deck" data-photo data-photo-group="footage">
+            <img src="assets/gallery/167-thumb.webp" width="864" height="1536" alt="Boujie Black on the boat deck" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Boujie Black on the boat deck</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/201.webp" aria-label="Enlarge A dance break on the boat" data-photo data-photo-group="footage">
+            <img src="assets/gallery/201-thumb.webp" width="864" height="1536" alt="A dance break on the boat" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A dance break on the boat</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/203.webp" aria-label="Enlarge The crew from the back of the deck" data-photo data-photo-group="footage">
+            <img src="assets/gallery/203-thumb.webp" width="864" height="1536" alt="The crew from the back of the deck" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>The crew from the back of the deck</figcaption>
+        </figure>
+        <figure class="gallery-card" data-gallery-card data-category="people">
+          <a class="photo-link" href="assets/gallery/205.webp" aria-label="Enlarge Friends across the boat lounge" data-photo data-photo-group="footage">
+            <img src="assets/gallery/205-thumb.webp" width="864" height="1536" alt="Friends across the boat lounge" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Friends across the boat lounge</figcaption>
+        </figure>
+      </div>
+      <button class="button button--outline gallery-more" type="button" data-gallery-more hidden>Show more photos</button>
+    </section>
+
+    <section class="art-section section-wrap" id="campaign-art" aria-labelledby="art-title">
+      <div class="art-section__heading">
+        <h2 id="art-title">Campaign <em>art.</em></h2>
+        <p>AI-generated portraits and motion studies for <cite>Fly With Me To Zanza</cite>.</p>
+      </div>
+      <div class="art-motion-grid">
+        <figure class="art-film">
+          <div class="art-film__scene" data-motion-scene>
+            <div class="scenic-media">
+              <picture><source media="(max-width: 820px)" srcset="assets/hero-phone.webp"><img src="assets/hero-wide.webp" width="1672" height="941" alt="Campaign illustration of masked Boujie Black at the quayside" loading="lazy"></picture>
+              <video class="scenic-media__video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-wide="assets/hero-wide.mp4" data-phone="assets/hero-phone.mp4"></video>
+            </div>
+            <button type="button" class="motion-toggle" aria-label="Pause quayside artwork motion" data-motion-toggle data-scene-name="quayside artwork" hidden></button>
+          </div>
+          <figcaption>Quayside study</figcaption>
+        </figure>
+        <figure class="art-film">
+          <div class="art-film__scene" data-motion-scene>
+            <div class="scenic-media">
+              <picture><source media="(max-width: 820px)" srcset="assets/zanza-phone.webp"><img src="assets/zanza-wide.webp" width="1672" height="941" alt="Campaign illustration of a dhow and a carved Stone Town doorway" loading="lazy"></picture>
+              <video class="scenic-media__video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-wide="assets/zanza-wide.mp4" data-phone="assets/zanza-phone.mp4"></video>
+            </div>
+            <button type="button" class="motion-toggle" aria-label="Pause Stone Town artwork motion" data-motion-toggle data-scene-name="Stone Town artwork" hidden></button>
+          </div>
+          <figcaption>Stone Town study</figcaption>
+        </figure>
+      </div>
+      <div class="art-contact">
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/boujie-blue-hour.webp" aria-label="Enlarge After-dark portrait" data-photo data-photo-group="art">
+            <img src="assets/boujie-blue-hour-mobile.webp" width="1440" height="960" alt="After-dark portrait" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>After-dark portrait</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/boujie-arrival.webp" aria-label="Enlarge Arrival portrait" data-photo data-photo-group="art">
+            <img src="assets/boujie-arrival-mobile.webp" width="960" height="1200" alt="Arrival portrait" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Arrival portrait</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/boujie-on-the-water.webp" aria-label="Enlarge Open water study" data-photo data-photo-group="art">
+            <img src="assets/boujie-on-the-water-mobile.webp" width="1200" height="800" alt="Open water study" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Open water study</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/boujie-dance.webp" aria-label="Enlarge Dance study" data-photo data-photo-group="art">
+            <img src="assets/boujie-dance-mobile.webp" width="960" height="1200" alt="Dance study" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Dance study</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog__inner">
+      <div class="photo-dialog__bar">
+        <p id="photo-caption" aria-live="polite"></p>
+        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <img alt="">
+      <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
+        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
+        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="section-wrap">
+      <div class="site-footer__main">
+        <a class="brand" href="index.html" aria-label="Boujie Black home">
+          <img src="assets/its-boujie.png" alt="" width="34" height="34" loading="lazy">
+          <span>Boujie Black</span>
+        </a>
+        <nav aria-label="Social and contact">
+          <a href="https://www.instagram.com/boujieblack1/">Instagram</a>
+          <a href="https://www.tiktok.com/@boujie.black">TikTok</a>
+          <a href="mailto:boujieblack@itsboujie.com">Contact</a>
+        </nav>
+      </div>
+      <div class="site-footer__utility">
+        <small>© 2026 Boujie Black</small>
+        <nav aria-label="Member links">
+          <a href="https://itsboujie.com/members/">Members</a>
+          <a href="https://itsboujie.com/register/">Create a profile</a>
+          <a href="https://itsboujie.com/wp-login.php?redirect_to=https%3A%2F%2Fitsboujie.com%2F">Log in</a>
+          <button class="text-button" type="button" id="replay-intro" hidden>Replay intro</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
