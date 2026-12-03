@@ -17,8 +17,8 @@
   <link rel="preload" href="assets/fonts/spotify-mix-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=spotify-mix">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="chapters.css?v=island-edition">
-  <script src="site.js?v=island-edition" defer></script>
+  <link rel="stylesheet" href="chapters.css?v=footage-archive">
+  <script src="site.js?v=footage-archive" defer></script>
 </head>
 <body id="top" class="music-page" data-page-name="Music">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -93,7 +93,87 @@
         <div class="chapter-actions"><a class="button button--gold" href="zanzibar.html">Follow the journey</a><a class="button button--outline" href="challenge.html">See the challenge</a></div>
       </div>
     </section>
+    <section class="section-wrap footage-panel" aria-labelledby="footage-panel-title">
+      <div class="footage-panel__heading">
+        <h2 id="footage-panel-title">The trip behind <em>the track.</em></h2>
+        <a class="button button--outline" href="films.html?view=people#watch">Find more music and dance clips</a>
+      </div>
+      <div class="films-grid footage-panel__films">
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/turntables.mp4" data-film="turntables" data-film-title="At the turntables" aria-label="Play At the turntables">
+            <img src="assets/archive/turntables-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>At the turntables</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/drums-by-the-fire.mp4" data-film="drums-by-the-fire" data-film-title="Drumming beside the fire" aria-label="Play Drumming beside the fire">
+            <img src="assets/archive/drums-by-the-fire-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>After dark</p>
+          <h3>Drumming beside the fire</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/dj-booth.mp4" data-film="dj-booth" data-film-title="The group at the DJ booth" aria-label="Play The group at the DJ booth">
+            <img src="assets/archive/dj-booth-thumb.webp" width="460" height="323" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>The group at the DJ booth</h3>
+        </article>
+      </div>
+      <div class="gallery-grid footage-panel__stills">
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/dancing-on-deck.webp" aria-label="Enlarge Keeping time on deck" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/dancing-on-deck-thumb.webp" width="460" height="319" alt="Keeping time on deck" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Keeping time on deck</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/gallery/129.webp" aria-label="Enlarge Looking up at the balcony" data-photo data-photo-group="field-notes">
+            <img src="assets/gallery/129-thumb.webp" width="292" height="520" alt="Looking up at the balcony" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Looking up at the balcony</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/edition/veranda.webp" aria-label="Enlarge Looking out from the veranda" data-photo data-photo-group="field-notes">
+            <img src="assets/edition/veranda-small.webp" width="349" height="620" alt="Looking out from the veranda" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Looking out from the veranda</figcaption>
+        </figure>
+      </div>
+    </section>
+    <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+      <div class="film-dialog__bar">
+        <h2 id="film-dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
+      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+    </dialog>
   </main>
+
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog__inner">
+      <div class="photo-dialog__bar">
+        <p id="photo-caption" aria-live="polite"></p>
+        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <img alt="">
+      <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
+        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
+        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="section-wrap">

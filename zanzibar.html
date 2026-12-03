@@ -17,8 +17,8 @@
   <link rel="preload" href="assets/fonts/spotify-mix-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=spotify-mix">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="chapters.css?v=island-edition">
-  <script src="site.js?v=island-edition" defer></script>
+  <link rel="stylesheet" href="chapters.css?v=footage-archive">
+  <script src="site.js?v=footage-archive" defer></script>
 </head>
 <body id="top" class="zanzibar-page" data-page-name="Zanzibar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -105,7 +105,87 @@
         </a>
       </div>
     </section>
+    <section class="section-wrap footage-panel" aria-labelledby="footage-panel-title">
+      <div class="footage-panel__heading">
+        <h2 id="footage-panel-title">In the lanes and <em>by the water.</em></h2>
+        <a class="button button--outline" href="films.html#watch">Explore more Zanzibar clips</a>
+      </div>
+      <div class="films-grid footage-panel__films">
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/carved-doorways.mp4" data-film="carved-doorways" data-film-title="Between carved doorways" aria-label="Play Between carved doorways">
+            <img src="assets/archive/carved-doorways-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>Stone Town &amp; streets</p>
+          <h3>Between carved doorways</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/palm-garden.mp4" data-film="palm-garden" data-film-title="Across the palm garden" aria-label="Play Across the palm garden">
+            <img src="assets/archive/palm-garden-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>Coast &amp; water</p>
+          <h3>Across the palm garden</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/pavilion-and-water.mp4" data-film="pavilion-and-water" data-film-title="From the pavilion to the water" aria-label="Play From the pavilion to the water">
+            <img src="assets/archive/pavilion-and-water-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:05</span>
+          </a>
+          <p>Coast &amp; water</p>
+          <h3>From the pavilion to the water</h3>
+        </article>
+      </div>
+      <div class="gallery-grid footage-panel__stills">
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/timber-lane.webp" aria-label="Enlarge Under the timber supports" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/timber-lane-thumb.webp" width="259" height="460" alt="Under the timber supports" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Under the timber supports</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/handmade-jewelry.webp" aria-label="Enlarge Looking along the jewelry display" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/handmade-jewelry-thumb.webp" width="460" height="259" alt="Looking along the jewelry display" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Looking along the jewelry display</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/shaded-waterfront.webp" aria-label="Enlarge A shaded table by the water" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/shaded-waterfront-thumb.webp" width="259" height="460" alt="A shaded table by the water" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A shaded table by the water</figcaption>
+        </figure>
+      </div>
+    </section>
+    <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+      <div class="film-dialog__bar">
+        <h2 id="film-dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
+      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+    </dialog>
   </main>
+
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog__inner">
+      <div class="photo-dialog__bar">
+        <p id="photo-caption" aria-live="polite"></p>
+        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <img alt="">
+      <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
+        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
+        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="section-wrap">

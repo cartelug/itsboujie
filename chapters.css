@@ -335,3 +335,52 @@ html:has(.film-dialog[open]) { overflow: hidden; }
   .chapter-hero h1 { font-size: clamp(2.6rem, 13vw, 3.1rem); }
   .chapter-actions .button { padding-inline: .64rem; }
 }
+
+/* Real-footage collections and the film catalog. */
+.films-heading { align-items: center; margin-bottom: 0; }
+.film-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem 1.15rem; margin-block: 1.15rem 1.65rem; }
+.film-toolbar .gallery-status { margin: 0; }
+.film-catalog .films-grid { row-gap: clamp(1.15rem, 2.75vw, 2.8rem); }
+.film-catalog .film-card { min-width: 0; }
+.film-catalog .film-card__poster { background: #173743; }
+.film-catalog .gallery-more { margin-block: clamp(1.6rem, 4vw, 3rem) 0; }
+
+.footage-panel {
+  padding-block: clamp(2.9rem, 6.6vw, 7.5rem);
+  background: radial-gradient(ellipse at 13% 23%, #13607127, transparent 72%);
+}
+.footage-panel__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  margin-bottom: clamp(1rem, 2.75vw, 2.15rem);
+}
+.footage-panel h2 {
+  max-width: 17ch;
+  font-size: clamp(2.2rem, 5.1vw, 5.5rem);
+  font-weight: 800;
+  line-height: .99;
+  letter-spacing: -.05em;
+  word-spacing: .04em;
+  text-wrap: balance;
+}
+.footage-panel h2 em { color: var(--chapter-gold); }
+.footage-panel__films, .footage-panel__stills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.footage-panel__films .film-card__poster { aspect-ratio: 1.36; }
+.footage-panel__stills { margin-top: clamp(1.35rem, 3.25vw, 2.7rem); }
+.footage-panel__stills:first-child { margin-top: 0; }
+.footage-panel__stills .photo-link { border-radius: .32rem; }
+.footage-panel__stills img { aspect-ratio: 1.55; }
+.footage-panel__stills figcaption { font-size: clamp(.94rem, 1.45vw, 1.28rem); }
+.footage-panel--stills .footage-panel__stills { margin-top: 0; }
+
+@media (max-width: 820px) {
+  .film-toolbar { margin-top: .95rem; }
+  .footage-panel__films, .footage-panel__stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footage-panel__films .film-card__poster, .footage-panel__stills img { aspect-ratio: 4 / 5; }
+  .footage-panel__films > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+  .footage-panel__films > :first-child:nth-last-child(3) .film-card__poster { aspect-ratio: 16 / 10; }
+  .footage-panel__heading { align-items: stretch; }
+}

@@ -17,8 +17,8 @@
   <link rel="preload" href="assets/fonts/spotify-mix-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=spotify-mix">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="chapters.css?v=island-edition">
-  <script src="site.js?v=island-edition" defer></script>
+  <link rel="stylesheet" href="chapters.css?v=footage-archive">
+  <script src="site.js?v=footage-archive" defer></script>
 </head>
 <body id="top" class="campaign-art-page" data-page-name="Campaign Art">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -121,6 +121,72 @@
         </figure>
       </div>
     </section>
+    <section class="section-wrap footage-panel" aria-labelledby="footage-panel-title">
+      <div class="footage-panel__heading">
+        <h2 id="footage-panel-title">From the <em>original footage.</em></h2>
+        <a class="button button--outline" href="films.html#watch">Watch the Zanzibar films</a>
+      </div>
+      <div class="films-grid footage-panel__films">
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/painted-map.mp4" data-film="painted-map" data-film-title="The courtyard and its painted map" aria-label="Play The courtyard and its painted map">
+            <img src="assets/archive/painted-map-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>Stone Town &amp; streets</p>
+          <h3>The courtyard and its painted map</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/wall-sculptures.mp4" data-film="wall-sculptures" data-film-title="Inside the sculpture room" aria-label="Play Inside the sculpture room">
+            <img src="assets/archive/wall-sculptures-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:05</span>
+          </a>
+          <p>Stone Town &amp; streets</p>
+          <h3>Inside the sculpture room</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/workshop-doorway.mp4" data-film="workshop-doorway" data-film-title="From the lane into the workshop" aria-label="Play From the lane into the workshop">
+            <img src="assets/archive/workshop-doorway-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>Stone Town &amp; streets</p>
+          <h3>From the lane into the workshop</h3>
+        </article>
+      </div>
+      <div class="gallery-grid footage-panel__stills">
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/painted-shopfront.webp" aria-label="Enlarge Painted portraits at the shopfront" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/painted-shopfront-thumb.webp" width="259" height="460" alt="Painted portraits at the shopfront" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Painted portraits at the shopfront</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/woven-roof.webp" aria-label="Enlarge Plants beneath a woven roof" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/woven-roof-thumb.webp" width="259" height="460" alt="Plants beneath a woven roof" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Plants beneath a woven roof</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/market-end.webp" aria-label="Enlarge From the far end of the covered market" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/market-end-thumb.webp" width="259" height="460" alt="From the far end of the covered market" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>From the far end of the covered market</figcaption>
+        </figure>
+      </div>
+    </section>
+    <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+      <div class="film-dialog__bar">
+        <h2 id="film-dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
+      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+    </dialog>
   </main>
 
   <dialog class="photo-dialog" aria-labelledby="photo-caption">

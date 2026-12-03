@@ -17,8 +17,8 @@
   <link rel="preload" href="assets/fonts/spotify-mix-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=spotify-mix">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="chapters.css?v=island-edition">
-  <script src="site.js?v=island-edition" defer></script>
+  <link rel="stylesheet" href="chapters.css?v=footage-archive">
+  <script src="site.js?v=footage-archive" defer></script>
 </head>
 <body id="top" class="community-page" data-page-name="Community">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,7 +94,87 @@
         </a>
       </div>
     </section>
+    <section class="section-wrap footage-panel" aria-labelledby="footage-panel-title">
+      <div class="footage-panel__heading">
+        <h2 id="footage-panel-title">Meet the people <em>along the way.</em></h2>
+        <a class="button button--outline" href="films.html?view=people#watch">Watch more moments</a>
+      </div>
+      <div class="films-grid footage-panel__films">
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/mama-smiling.mp4" data-film="mama-smiling" data-film-title="Mama Smiling among the baskets" aria-label="Play Mama Smiling among the baskets">
+            <img src="assets/archive/mama-smiling-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:05</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>Mama Smiling among the baskets</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/artisans-at-work.mp4" data-film="artisans-at-work" data-film-title="A moment with the makers" aria-label="Play A moment with the makers">
+            <img src="assets/archive/artisans-at-work-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:05</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>A moment with the makers</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/cabana.mp4" data-film="cabana" data-film-title="At the beach cabana" aria-label="Play At the beach cabana">
+            <img src="assets/archive/cabana-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>At the beach cabana</h3>
+        </article>
+      </div>
+      <div class="gallery-grid footage-panel__stills">
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/bao.webp" aria-label="Enlarge A game of Bao in Stone Town" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/bao-thumb.webp" width="259" height="460" alt="A game of Bao in Stone Town" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A game of Bao in Stone Town</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/group-on-the-lane.webp" aria-label="Enlarge Together in the sunlit lane" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/group-on-the-lane-thumb.webp" width="460" height="259" alt="Together in the sunlit lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Together in the sunlit lane</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/welcome-at-stall.webp" aria-label="Enlarge A welcome at the woven-goods stall" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/welcome-at-stall-thumb.webp" width="259" height="460" alt="A welcome at the woven-goods stall" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>A welcome at the woven-goods stall</figcaption>
+        </figure>
+      </div>
+    </section>
+    <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+      <div class="film-dialog__bar">
+        <h2 id="film-dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
+      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+    </dialog>
   </main>
+
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog__inner">
+      <div class="photo-dialog__bar">
+        <p id="photo-caption" aria-live="polite"></p>
+        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <img alt="">
+      <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
+        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
+        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="section-wrap">

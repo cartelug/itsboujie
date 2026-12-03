@@ -114,7 +114,7 @@ leadScene?.addEventListener('pointerleave', () => {
   scheduleNavigation();
 });
 
-const sectionPieces = document.querySelectorAll('.gallery-section > h2, .gallery-toolbar, .art-section__heading, .art-film, .art-contact, .site-footer__main, .site-footer__utility, .journey-card, .chapter-story__pictures, .action-section > *, .film-card');
+const sectionPieces = document.querySelectorAll('.gallery-section > h2, .gallery-toolbar, .art-section__heading, .art-film, .art-contact, .site-footer__main, .site-footer__utility, .journey-card, .chapter-story__pictures, .action-section > *, .footage-panel__heading');
 if ('IntersectionObserver' in window) {
   const revealSections = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
@@ -568,6 +568,67 @@ if (photoDialog && typeof photoDialog.showModal === 'function') {
   });
 }
 
+const filmFilters = document.querySelector('[data-film-filters]');
+if (filmFilters) {
+  const filterButtons = [...filmFilters.querySelectorAll('button[data-filter]')];
+  const cards = [...document.querySelectorAll('[data-film-card]')];
+  const more = document.querySelector('[data-film-more]');
+  const summary = document.querySelector('[data-film-status]');
+  const batchSize = 12;
+  const requestedFilter = new URLSearchParams(location.search).get('view');
+  let activeFilter = filterButtons.some((button) => button.dataset.filter === requestedFilter) ? requestedFilter : 'all';
+  const isMatch = (card) => activeFilter === 'all' || card.dataset.category === activeFilter;
+  let limit = batchSize;
+
+  function renderFilms() {
+    let count = 0;
+    for (const card of cards) {
+      const matches = isMatch(card);
+      if (matches) count += 1;
+      card.hidden = !matches || count > limit;
+    }
+    const visible = Math.min(limit, count);
+    summary.textContent = visible < count ? `${visible} of ${count} clips` : `${count} clips`;
+    more.hidden = visible === count;
+    for (const button of filterButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter));
+    }
+    scheduleNavigation();
+  }
+
+  function revealLinkedFilm() {
+    const clip = cards.find((card) => '#' + card.id === location.hash);
+    if (!clip) return;
+    if (!isMatch(clip)) {
+      activeFilter = clip.dataset.category;
+      limit = batchSize;
+    }
+    const index = cards.filter(isMatch).indexOf(clip);
+    limit = Math.max(limit, Math.ceil((index + 1) / batchSize) * batchSize);
+    renderFilms();
+    requestAnimationFrame(() => clip.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+
+  filmFilters.hidden = false;
+  filmFilters.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-filter]');
+    if (!button || button.dataset.filter === activeFilter) return;
+    activeFilter = button.dataset.filter;
+    limit = batchSize;
+    renderFilms();
+  });
+  more.addEventListener('click', () => {
+    const firstNew = cards.find((card) => card.hidden && isMatch(card));
+    limit += batchSize;
+    renderFilms();
+    firstNew?.querySelector('[data-film]').focus({ preventScroll: true });
+    firstNew?.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+  renderFilms();
+  revealLinkedFilm();
+  window.addEventListener('hashchange', revealLinkedFilm);
+}
+
 const filmDialog = document.querySelector('.film-dialog');
 if (filmDialog && typeof filmDialog.showModal === 'function') {
   const player = filmDialog.querySelector('video');
@@ -576,20 +637,20 @@ if (filmDialog && typeof filmDialog.showModal === 'function') {
   const fallback = filmDialog.querySelector('[data-film-fallback]');
   let opener;
 
-  for (const film of document.querySelectorAll('[data-film]')) {
-    film.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      opener = film;
-      title.textContent = film.dataset.filmTitle;
-      errorMessage.hidden = true;
-      fallback.href = film.href;
-      player.poster = film.querySelector('img').currentSrc;
-      player.src = film.href;
-      filmDialog.showModal();
-      player.play().catch(() => {});
-    });
-  }
+  document.addEventListener('click', (event) => {
+    const film = event.target.closest('a[data-film]');
+    if (!film || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = film;
+    title.textContent = film.dataset.filmTitle;
+    errorMessage.hidden = true;
+    fallback.href = film.href;
+    const poster = film.querySelector('img');
+    player.poster = poster.currentSrc || poster.src;
+    player.src = film.href;
+    filmDialog.showModal();
+    player.play().catch(() => {});
+  });
 
   player.addEventListener('error', () => { errorMessage.hidden = false; });
   filmDialog.addEventListener('click', (event) => {

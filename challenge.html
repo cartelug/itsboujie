@@ -17,8 +17,8 @@
   <link rel="preload" href="assets/fonts/spotify-mix-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=spotify-mix">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="chapters.css?v=island-edition">
-  <script src="site.js?v=island-edition" defer></script>
+  <link rel="stylesheet" href="chapters.css?v=footage-archive">
+  <script src="site.js?v=footage-archive" defer></script>
 </head>
 <body id="top" class="challenge-page" data-page-name="Challenge">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -92,7 +92,87 @@
         </a>
       </div>
     </section>
+    <section class="section-wrap footage-panel" aria-labelledby="footage-panel-title">
+      <div class="footage-panel__heading">
+        <h2 id="footage-panel-title">See how <em>they move.</em></h2>
+        <a class="button button--outline" href="films.html?view=people#watch">Watch dance clips</a>
+      </div>
+      <div class="films-grid footage-panel__films">
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/market-dance.mp4" data-film="market-dance" data-film-title="Dancing together under the market roof" aria-label="Play Dancing together under the market roof">
+            <img src="assets/archive/market-dance-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:05</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>Dancing together under the market roof</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/outdoor-rehearsal.mp4" data-film="outdoor-rehearsal" data-film-title="An open-air dance rehearsal" aria-label="Play An open-air dance rehearsal">
+            <img src="assets/archive/outdoor-rehearsal-thumb.webp" width="460" height="359" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>An open-air dance rehearsal</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/dancing-on-deck.mp4" data-film="dancing-on-deck" data-film-title="Keeping time on deck" aria-label="Play Keeping time on deck">
+            <img src="assets/archive/dancing-on-deck-thumb.webp" width="460" height="319" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>Keeping time on deck</h3>
+        </article>
+      </div>
+      <div class="gallery-grid footage-panel__stills">
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/boat-dance-break.webp" aria-label="Enlarge Footwork on the boat deck" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/boat-dance-break-thumb.webp" width="460" height="311" alt="Footwork on the boat deck" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Footwork on the boat deck</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/edition/deck-dance.webp" aria-label="Enlarge Dance on deck" data-photo data-photo-group="field-notes">
+            <img src="assets/edition/deck-dance-small.webp" width="349" height="620" alt="Dance on deck" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Dance on deck</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/gallery/062.webp" aria-label="Enlarge An outdoor dance rehearsal" data-photo data-photo-group="field-notes">
+            <img src="assets/gallery/062-thumb.webp" width="460" height="359" alt="An outdoor dance rehearsal" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>An outdoor dance rehearsal</figcaption>
+        </figure>
+      </div>
+    </section>
+    <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+      <div class="film-dialog__bar">
+        <h2 id="film-dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
+      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+    </dialog>
   </main>
+
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog__inner">
+      <div class="photo-dialog__bar">
+        <p id="photo-caption" aria-live="polite"></p>
+        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <img alt="">
+      <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
+        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
+        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="section-wrap">

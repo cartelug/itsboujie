@@ -19,8 +19,8 @@
   <link rel="preload" href="assets/hero-wide.webp" as="image" media="(min-width: 821px)">
   <link rel="stylesheet" href="site.css?v=spotify-mix">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="chapters.css?v=island-edition">
-  <script src="site.js?v=island-edition" defer></script>
+  <link rel="stylesheet" href="chapters.css?v=footage-archive">
+  <script src="site.js?v=footage-archive" defer></script>
 </head>
 <body id="top" class="index-page" data-page-name="Home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -120,7 +120,87 @@
         </a>
       </div>
     </section>
+    <section class="section-wrap footage-panel" aria-labelledby="footage-panel-title">
+      <div class="footage-panel__heading">
+        <h2 id="footage-panel-title">A first look at <em>the trip.</em></h2>
+        <a class="button button--outline" href="films.html#watch">Explore Films</a>
+      </div>
+      <div class="films-grid footage-panel__films">
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/kendwa-beach-set.mp4" data-film="kendwa-beach-set" data-film-title="Flips on Kendwa Beach" aria-label="Play Flips on Kendwa Beach">
+            <img src="assets/archive/kendwa-beach-set-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>Flips on Kendwa Beach</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/harbour-walk.mp4" data-film="harbour-walk" data-film-title="Walking the harbour wall" aria-label="Play Walking the harbour wall">
+            <img src="assets/archive/harbour-walk-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:05</span>
+          </a>
+          <p>Coast &amp; water</p>
+          <h3>Walking the harbour wall</h3>
+        </article>
+        <article class="film-card">
+          <a class="film-card__poster" href="assets/archive/night-reflections.mp4" data-film="night-reflections" data-film-title="Water reflections outside NIA" aria-label="Play Water reflections outside NIA">
+            <img src="assets/archive/night-reflections-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__duration" aria-hidden="true">0:06</span>
+          </a>
+          <p>After dark</p>
+          <h3>Water reflections outside NIA</h3>
+        </article>
+      </div>
+      <div class="gallery-grid footage-panel__stills">
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/carved-facades.webp" aria-label="Enlarge Carved façades from the lane" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/carved-facades-thumb.webp" width="259" height="460" alt="Carved façades from the lane" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Carved façades from the lane</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/archive/mama-smiling.webp" aria-label="Enlarge Mama Smiling among the baskets" data-photo data-photo-group="field-notes">
+            <img src="assets/archive/mama-smiling-thumb.webp" width="259" height="460" alt="Mama Smiling among the baskets" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Mama Smiling among the baskets</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a class="photo-link" href="assets/edition/fire-show.webp" aria-label="Enlarge Firelight on the sand" data-photo data-photo-group="field-notes">
+            <img src="assets/edition/fire-show-small.webp" width="349" height="620" alt="Firelight on the sand" loading="lazy" decoding="async">
+            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+          </a>
+          <figcaption>Firelight on the sand</figcaption>
+        </figure>
+      </div>
+    </section>
+    <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+      <div class="film-dialog__bar">
+        <h2 id="film-dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
+      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+    </dialog>
   </main>
+
+  <dialog class="photo-dialog" aria-labelledby="photo-caption">
+    <div class="photo-dialog__inner">
+      <div class="photo-dialog__bar">
+        <p id="photo-caption" aria-live="polite"></p>
+        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+      </div>
+      <img alt="">
+      <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
+        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
+        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="section-wrap">
