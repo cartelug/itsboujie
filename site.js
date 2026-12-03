@@ -154,7 +154,8 @@ document.addEventListener('click', (event) => {
   routeTimer = window.setTimeout(() => location.assign(target.href), 230);
 });
 
-window.addEventListener('pageshow', () => {
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
   window.clearTimeout(routeTimer);
   pageRoot.classList.remove('route-leaving');
 });
