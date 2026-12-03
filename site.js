@@ -4,9 +4,6 @@ const mobileLayout = window.matchMedia('(max-width: 820px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const home = document.querySelector('.site-header .brand');
 const navLinks = [...navigation.querySelectorAll('a')];
-const navDestinations = navLinks.map((link) => new URL(link.href).pathname === location.pathname && link.hash
-  ? document.getElementById(link.hash.slice(1))
-  : null);
 const menuBackground = document.querySelectorAll('#main, .site-footer, .skip-link');
 const pageRoot = document.documentElement;
 const backgroundUpdates = [];
@@ -41,10 +38,9 @@ navigation.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   setMenu(false);
-  navDestinations[navLinks.indexOf(link)]?.focus({ preventScroll: true });
 });
 
-const leadScene = document.querySelector('.hero, .gallery-intro');
+const leadScene = document.querySelector('.hero, .gallery-intro, .chapter-hero');
 const movingScenes = [...document.querySelectorAll('.hero, .gallery-intro, .story__intro, .challenge')];
 const desktopPointer = window.matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine)');
 let pointerX = 0;
@@ -76,12 +72,6 @@ function updateSceneMotion() {
 function updateNavigation() {
   navigationFrame = 0;
   document.body.classList.toggle('has-scrolled', window.scrollY > 24);
-  const activeIndex = navDestinations.findLastIndex((section) => section && section.getBoundingClientRect().top <= 128);
-  for (const [index, link] of navLinks.entries()) {
-    if (!navDestinations[index]) continue;
-    if (index === activeIndex) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
   updateSceneMotion();
 }
 
@@ -124,7 +114,7 @@ leadScene?.addEventListener('pointerleave', () => {
   scheduleNavigation();
 });
 
-const sectionPieces = document.querySelectorAll('.release__cover, .release__copy, .story__copy, .story__frame, .challenge__copy, .community__inner > *, .gallery-section > h2, .gallery-toolbar, .art-section__heading, .art-film, .art-contact, .site-footer__main, .site-footer__utility');
+const sectionPieces = document.querySelectorAll('.gallery-section > h2, .gallery-toolbar, .art-section__heading, .art-film, .art-contact, .site-footer__main, .site-footer__utility, .journey-card, .chapter-story__pictures, .action-section > *, .film-card');
 if ('IntersectionObserver' in window) {
   const revealSections = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
@@ -139,33 +129,23 @@ if ('IntersectionObserver' in window) {
   }
 }
 
-const pagePaths = new Set(['index.html', 'gallery.html'].map((name) => new URL(name, location.href).pathname));
-let routeTimer;
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href]');
-  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-    || reducedMotion.matches || link.hasAttribute('download') || (link.target && link.target.toLowerCase() !== '_self')) return;
-
-  const target = new URL(link.href);
-  if (target.origin !== location.origin || !pagePaths.has(target.pathname) || target.pathname === location.pathname) return;
-  event.preventDefault();
-  window.clearTimeout(routeTimer);
-  pageRoot.classList.add('route-leaving');
-  routeTimer = window.setTimeout(() => location.assign(target.href), 230);
-});
-
-window.addEventListener('pageshow', (event) => {
-  if (!event.persisted) return;
-  window.clearTimeout(routeTimer);
-  pageRoot.classList.remove('route-leaving');
-});
+const routeNames = new Map([...document.querySelectorAll('.footer-pages a')].map((link) => [
+  new URL(link.href).pathname,
+  link.textContent.trim(),
+]));
+const rootPath = new URL('./', location.href).pathname;
+routeNames.set(rootPath, routeNames.get(new URL('index.html', location.href).pathname));
 
 const intro = document.querySelector('#intro');
-const heroImage = document.querySelector('.hero__media img, .gallery-intro__photo img');
+const introName = document.querySelector('#intro-name');
+const heroImage = document.querySelector('.hero__media img, .gallery-intro__photo img, .chapter-hero img, .music-lead .release__cover img');
 const skipIntro = document.querySelector('#skip-intro');
 const replayIntro = document.querySelector('#replay-intro');
+const pageName = document.body.dataset.pageName;
 let introTimer;
 let introExitTimer;
+let introStarted;
+let routeTimer;
 let pageEntered = false;
 
 function enterPage() {
@@ -177,7 +157,7 @@ function enterPage() {
 }
 
 function finishIntro() {
-  if (intro.hidden || intro.classList.contains('is-leaving')) return;
+  if (intro.hidden || intro.classList.contains('is-leaving') || intro.classList.contains('intro--next')) return;
   window.clearTimeout(introTimer);
   intro.classList.add('is-leaving');
   enterPage();
@@ -185,31 +165,71 @@ function finishIntro() {
   introExitTimer = window.setTimeout(() => { intro.hidden = true; }, reducedMotion.matches ? 0 : 190);
 }
 
-function startIntro(replay = false) {
+function showIntro(name, outgoing = false) {
   window.clearTimeout(introTimer);
   window.clearTimeout(introExitTimer);
   intro.classList.remove('is-leaving');
+  intro.classList.toggle('intro--next', outgoing);
+  skipIntro.hidden = outgoing;
   intro.hidden = false;
-  introTimer = window.setTimeout(finishIntro, replay ? 620 : 680);
-  if (replay) {
-    window.scrollTo(0, 0);
-    skipIntro.focus({ preventScroll: true });
-  }
+  introName.textContent = name;
+  introStarted = performance.now();
 }
 
+function finishWhenReady() {
+  if (intro.hidden || intro.classList.contains('intro--next')) return;
+  window.clearTimeout(introTimer);
+  const minimum = reducedMotion.matches ? 0 : 220;
+  introTimer = window.setTimeout(finishIntro, Math.max(0, minimum - (performance.now() - introStarted)));
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+    || link.hasAttribute('download') || (link.target && link.target.toLowerCase() !== '_self')) return;
+
+  const target = new URL(link.href);
+  const destination = routeNames.get(target.pathname);
+  if (target.origin !== location.origin || !destination || (destination === pageName && target.search === location.search)) return;
+
+  event.preventDefault();
+  window.clearTimeout(routeTimer);
+  showIntro(destination, true);
+  routeTimer = window.setTimeout(() => location.assign(target.href), reducedMotion.matches ? 100 : 255);
+});
+
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  window.clearTimeout(routeTimer);
+  intro.hidden = true;
+  intro.classList.remove('intro--next');
+  enterPage();
+});
+
 skipIntro.addEventListener('click', finishIntro);
-replayIntro.addEventListener('click', () => startIntro(true));
+replayIntro.addEventListener('click', () => {
+  showIntro(pageName);
+  window.scrollTo(0, 0);
+  skipIntro.focus({ preventScroll: true });
+  introTimer = window.setTimeout(finishIntro, 620);
+});
 replayIntro.hidden = false;
-heroImage?.addEventListener('load', finishIntro);
-heroImage?.addEventListener('error', finishIntro);
-if (heroImage && !heroImage.complete) startIntro();
-else enterPage();
+heroImage?.addEventListener('load', finishWhenReady);
+heroImage?.addEventListener('error', finishWhenReady);
+if (!reducedMotion.matches) {
+  showIntro(pageName);
+  introTimer = window.setTimeout(finishIntro, 640);
+  if (!heroImage || heroImage.complete) finishWhenReady();
+} else {
+  enterPage();
+}
+
 document.addEventListener('focusin', (event) => {
   if (!intro.contains(event.target)) finishIntro();
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !intro.hidden) {
+  if (event.key === 'Escape' && !intro.hidden && !intro.classList.contains('intro--next')) {
     finishIntro();
   } else if (event.key === 'Escape' && isMenuOpen()) {
     setMenu(false);
@@ -280,10 +300,12 @@ for (const scene of document.querySelectorAll('[data-motion-scene]')) {
   });
   still.addEventListener('load', syncMotion);
   still.addEventListener('error', syncMotion);
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    syncMotion();
-  }, { threshold: .18 }).observe(scene);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncMotion();
+    }, { threshold: .18 }).observe(scene);
+  }
   document.addEventListener('visibilitychange', syncMotion);
   reducedMotion.addEventListener('change', syncMotion);
   mobileLayout.addEventListener('change', syncMotion);
@@ -302,8 +324,8 @@ function setupSongPreview(audio) {
   const releasePosition = document.querySelector('#release-position');
   const releaseTime = document.querySelector('#release-time');
   const releaseMessage = document.querySelector('#release-preview-message');
-  const positions = [position, releasePosition];
-  let playbackMessage = previewMessage;
+  const positions = [position, releasePosition].filter(Boolean);
+  let playbackMessage = previewMessage || releaseMessage;
 
   function timestamp(seconds) {
     const wholeSeconds = Math.floor(seconds);
@@ -320,17 +342,21 @@ function setupSongPreview(audio) {
       slider.disabled = false;
       slider.setAttribute('aria-valuetext', `${current} of ${total}`);
     }
-    elapsed.textContent = current;
-    duration.textContent = total;
-    releaseTime.textContent = `${current} / ${total}`;
+    if (elapsed) elapsed.textContent = current;
+    if (duration) duration.textContent = total;
+    if (releaseTime) releaseTime.textContent = `${current} / ${total}`;
   }
 
   function setPreviewButton(label, playing = false) {
-    previewButton.textContent = label;
-    previewButton.toggleAttribute('data-playing', playing);
-    releaseButton.toggleAttribute('data-playing', playing);
-    releaseButton.setAttribute('aria-label', label);
-    releaseButton.title = label;
+    if (previewButton) {
+      previewButton.textContent = label;
+      previewButton.toggleAttribute('data-playing', playing);
+    }
+    if (releaseButton) {
+      releaseButton.toggleAttribute('data-playing', playing);
+      releaseButton.setAttribute('aria-label', label);
+      releaseButton.title = label;
+    }
   }
 
   function showPreviewError() {
@@ -339,8 +365,8 @@ function setupSongPreview(audio) {
     setPreviewButton('Play preview');
   }
 
-  previewButton.hidden = false;
-  releasePlayer.hidden = false;
+  if (previewButton) previewButton.hidden = false;
+  if (releasePlayer) releasePlayer.hidden = false;
 
   async function togglePlayback(event) {
     playbackMessage = event.currentTarget === releaseButton ? releaseMessage : previewMessage;
@@ -349,8 +375,8 @@ function setupSongPreview(audio) {
       return;
     }
 
-    previewMessage.hidden = true;
-    releaseMessage.hidden = true;
+    if (previewMessage) previewMessage.hidden = true;
+    if (releaseMessage) releaseMessage.hidden = true;
     try {
       if (audio.error) audio.load();
       await audio.play();
@@ -359,11 +385,11 @@ function setupSongPreview(audio) {
     }
   }
 
-  previewButton.addEventListener('click', togglePlayback);
-  releaseButton.addEventListener('click', togglePlayback);
+  previewButton?.addEventListener('click', togglePlayback);
+  releaseButton?.addEventListener('click', togglePlayback);
 
   audio.addEventListener('playing', () => {
-    preview.hidden = false;
+    if (preview) preview.hidden = false;
     setPreviewButton('Pause preview', true);
     updatePreview();
   });
@@ -391,7 +417,8 @@ if (photoFilters) {
   const more = document.querySelector('[data-gallery-more]');
   const summary = document.querySelector('[data-gallery-status]');
   const batchSize = 24;
-  let activeFilter = 'all';
+  const requestedFilter = new URLSearchParams(location.search).get('view');
+  let activeFilter = filterButtons.some((button) => button.dataset.filter === requestedFilter) ? requestedFilter : 'all';
   let limit = batchSize;
 
   function renderGallery(animate = false) {
@@ -438,6 +465,7 @@ if (photoFilters) {
 
   photoFilters.hidden = false;
   for (const button of filterButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter));
     button.addEventListener('click', () => {
       if (activeFilter === button.dataset.filter && limit === batchSize) return;
       activeFilter = button.dataset.filter;
@@ -457,83 +485,121 @@ if (photoFilters) {
 }
 
 const photoDialog = document.querySelector('.photo-dialog');
-const photoLinks = [...document.querySelectorAll('[data-photo]')];
-const dialogImage = photoDialog.querySelector('img');
-const dialogCaption = photoDialog.querySelector('#photo-caption');
-let photoIndex = 0;
-let photoOpener;
-let visiblePhotos = [];
-let photoVersion = 0;
-let slideAnimation;
-let swipeStart;
+if (photoDialog && typeof photoDialog.showModal === 'function') {
+  const photoLinks = [...document.querySelectorAll('[data-photo]')];
+  const dialogImage = photoDialog.querySelector('img');
+  const dialogCaption = photoDialog.querySelector('#photo-caption');
+  let photoIndex = 0;
+  let photoOpener;
+  let visiblePhotos = [];
+  let photoVersion = 0;
+  let slideAnimation;
+  let swipeStart;
 
-function showPhoto(index, direction = 0) {
-  photoIndex = (index + visiblePhotos.length) % visiblePhotos.length;
-  const photo = visiblePhotos[photoIndex];
-  const version = ++photoVersion;
-  slideAnimation?.cancel();
-  dialogImage.src = photo.href;
-  dialogImage.alt = photo.querySelector('img').alt;
-  dialogCaption.textContent = photo.closest('figure').querySelector('figcaption').textContent;
-  if (!direction || reducedMotion.matches || typeof dialogImage.animate !== 'function') return;
-  dialogImage.decode().then(() => {
-    if (version !== photoVersion || !photoDialog.open || reducedMotion.matches) return;
-    const distance = direction * (mobileLayout.matches ? 20 : 32);
-    slideAnimation = dialogImage.animate([
-      { opacity: .38, transform: `translateX(${distance}px)` },
-      { opacity: 1, transform: 'translateX(0)' },
-    ], { duration: 300, easing: 'cubic-bezier(.18,.77,.26,1)' });
-    slideAnimation.id = 'itsboujie-photo-slide';
-  }).catch(() => {});
+  function showPhoto(index, direction = 0) {
+    photoIndex = (index + visiblePhotos.length) % visiblePhotos.length;
+    const photo = visiblePhotos[photoIndex];
+    const version = ++photoVersion;
+    slideAnimation?.cancel();
+    dialogImage.src = photo.href;
+    dialogImage.alt = photo.querySelector('img').alt;
+    dialogCaption.textContent = photo.closest('figure').querySelector('figcaption').textContent;
+    if (!direction || reducedMotion.matches || typeof dialogImage.animate !== 'function') return;
+    dialogImage.decode().then(() => {
+      if (version !== photoVersion || !photoDialog.open || reducedMotion.matches) return;
+      const distance = direction * (mobileLayout.matches ? 20 : 32);
+      slideAnimation = dialogImage.animate([
+        { opacity: .38, transform: `translateX(${distance}px)` },
+        { opacity: 1, transform: 'translateX(0)' },
+      ], { duration: 300, easing: 'cubic-bezier(.18,.77,.26,1)' });
+      slideAnimation.id = 'itsboujie-photo-slide';
+    }).catch(() => {});
+  }
+
+  photoLinks.forEach((photo) => {
+    photo.addEventListener('click', (event) => {
+      if (!photoDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      photoOpener = photo;
+      visiblePhotos = photoLinks.filter((link) => !link.closest('[hidden]') && link.dataset.photoGroup === photo.dataset.photoGroup);
+      showPhoto(visiblePhotos.indexOf(photo));
+      photoDialog.showModal();
+    });
+  });
+
+  photoDialog.querySelectorAll('[data-direction]').forEach((button) => {
+    const direction = Number(button.dataset.direction);
+    button.addEventListener('click', () => showPhoto(photoIndex + direction, direction));
+  });
+
+  photoDialog.addEventListener('keydown', (event) => {
+    const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    showPhoto(photoIndex + direction, direction);
+  });
+
+  dialogImage.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' || !event.isPrimary || visiblePhotos.length < 2) return;
+    swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+
+  dialogImage.addEventListener('pointerup', (event) => {
+    if (!swipeStart || swipeStart.id !== event.pointerId) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy) * 1.35) return;
+    const direction = dx > 0 ? -1 : 1;
+    showPhoto(photoIndex + direction, direction);
+  });
+
+  dialogImage.addEventListener('pointercancel', () => { swipeStart = undefined; });
+
+  photoDialog.addEventListener('click', (event) => {
+    if (event.target === photoDialog) photoDialog.close();
+  });
+
+  photoDialog.addEventListener('close', () => {
+    photoVersion += 1;
+    slideAnimation?.cancel();
+    swipeStart = undefined;
+    photoOpener?.focus({ preventScroll: true });
+  });
 }
 
-photoLinks.forEach((photo) => {
-  photo.addEventListener('click', (event) => {
-    if (!photoDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    photoOpener = photo;
-    visiblePhotos = photoLinks.filter((link) => !link.closest('[hidden]') && link.dataset.photoGroup === photo.dataset.photoGroup);
-    showPhoto(visiblePhotos.indexOf(photo));
-    photoDialog.showModal();
+const filmDialog = document.querySelector('.film-dialog');
+if (filmDialog && typeof filmDialog.showModal === 'function') {
+  const player = filmDialog.querySelector('video');
+  const title = filmDialog.querySelector('h2');
+  const errorMessage = filmDialog.querySelector('[data-film-error]');
+  const fallback = filmDialog.querySelector('[data-film-fallback]');
+  let opener;
+
+  for (const film of document.querySelectorAll('[data-film]')) {
+    film.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = film;
+      title.textContent = film.dataset.filmTitle;
+      errorMessage.hidden = true;
+      fallback.href = film.href;
+      player.poster = film.querySelector('img').currentSrc;
+      player.src = film.href;
+      filmDialog.showModal();
+      player.play().catch(() => {});
+    });
+  }
+
+  player.addEventListener('error', () => { errorMessage.hidden = false; });
+  filmDialog.addEventListener('click', (event) => {
+    if (event.target === filmDialog) filmDialog.close();
   });
-});
-
-photoDialog.querySelectorAll('[data-direction]').forEach((button) => {
-  const direction = Number(button.dataset.direction);
-  button.addEventListener('click', () => showPhoto(photoIndex + direction, direction));
-});
-
-photoDialog.addEventListener('keydown', (event) => {
-  const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-  if (!direction) return;
-  event.preventDefault();
-  showPhoto(photoIndex + direction, direction);
-});
-
-dialogImage.addEventListener('pointerdown', (event) => {
-  if (event.pointerType !== 'touch' || !event.isPrimary || visiblePhotos.length < 2) return;
-  swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
-});
-
-dialogImage.addEventListener('pointerup', (event) => {
-  if (!swipeStart || swipeStart.id !== event.pointerId) return;
-  const dx = event.clientX - swipeStart.x;
-  const dy = event.clientY - swipeStart.y;
-  swipeStart = undefined;
-  if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy) * 1.35) return;
-  const direction = dx > 0 ? -1 : 1;
-  showPhoto(photoIndex + direction, direction);
-});
-
-dialogImage.addEventListener('pointercancel', () => { swipeStart = undefined; });
-
-photoDialog.addEventListener('click', (event) => {
-  if (event.target === photoDialog) photoDialog.close();
-});
-
-photoDialog.addEventListener('close', () => {
-  photoVersion += 1;
-  slideAnimation?.cancel();
-  swipeStart = undefined;
-  photoOpener?.focus({ preventScroll: true });
-});
+  filmDialog.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.removeAttribute('poster');
+    player.load();
+    opener?.focus({ preventScroll: true });
+  });
+}

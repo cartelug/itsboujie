@@ -1,10 +1,8 @@
 :root {
   --ease-enter: cubic-bezier(.18, .77, .26, 1);
-  --ease-shift: cubic-bezier(.32, .02, .2, 1);
   --motion-distance: 1.5rem;
 }
 
-.route-veil { display: none; }
 .gallery-intro h1 > span { display: block; }
 .photo-dialog img { touch-action: pan-y pinch-zoom; }
 
@@ -38,22 +36,6 @@
 
   .motion-enabled .site-header { transition: background-color 220ms ease, box-shadow 220ms ease; }
   .motion-enabled .has-scrolled .site-header { box-shadow: 0 6px 24px #030e1340; }
-
-  .route-leaving .route-veil {
-    display: block;
-    position: fixed;
-    z-index: 12;
-    inset: 0;
-    background: linear-gradient(108deg, var(--ink-deep) 45%, #18313a 85%, #9b704c 97%);
-    transform-origin: left;
-    animation: page-wipe 230ms var(--ease-shift) both;
-    pointer-events: none;
-  }
-
-  @keyframes page-wipe {
-    from { transform: scaleX(0); opacity: .45; }
-    to { transform: scaleX(1); opacity: 1; }
-  }
 
   .entering-page .hero h1 > span,
   .entering-page .gallery-intro h1 > *,
@@ -199,5 +181,6 @@
     .site-nav a:nth-child(3) { --row-delay: 100ms; }
     .site-nav a:nth-child(4) { --row-delay: 135ms; }
     .site-nav a:nth-child(5) { --row-delay: 165ms; }
+    .site-nav a:nth-child(6) { --row-delay: 195ms; }
   }
 }
