@@ -9,7 +9,8 @@
   <link rel="icon" type="image/png" href="assets/its-boujie.png">
   <link rel="preload" href="assets/its-boujie.png" as="image">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/gallery/141.webp" as="image">
+  <link rel="preload" href="assets/hero-phone.webp" as="image" media="(max-width: 820px)">
+  <link rel="preload" href="assets/hero-wide.webp" as="image" media="(min-width: 821px)">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="motion.css">
   <script src="site.js" defer></script>
@@ -44,11 +45,13 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="scenic-media hero__media hero__media--footage">
+    <section class="hero" aria-labelledby="hero-title" data-motion-scene>
+      <div class="scenic-media hero__media">
         <picture>
-          <img src="assets/gallery/141.webp" width="864" height="1536" alt="Masked Boujie Black under the timber beams in Stone Town" fetchpriority="high">
+          <source media="(max-width: 820px)" srcset="assets/hero-phone.webp" width="941" height="1672">
+          <img src="assets/hero-wide.webp" width="1672" height="941" alt="Masked Boujie Black in an ivory jacket by the Zanzibar waterfront at dusk" fetchpriority="high">
         </picture>
+        <video class="scenic-media__video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-wide="assets/hero-wide.mp4" data-phone="assets/hero-phone.mp4"></video>
       </div>
       <div class="hero__copy">
         <h1 id="hero-title"><span>Fly with me</span> <span>to Zanza.</span></h1>
@@ -66,6 +69,7 @@
         </div>
         <p class="preview__message" id="preview-message" role="status" hidden></p>
       </div>
+      <button class="motion-toggle" type="button" aria-label="Pause hero background motion" data-motion-toggle data-scene-name="hero" hidden></button>
     </section>
 
     <section class="release" id="music" aria-labelledby="release-title" tabindex="-1">

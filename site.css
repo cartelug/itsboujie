@@ -145,19 +145,6 @@ body:not(.header-enhanced) .site-header { position: relative; }
   background: linear-gradient(0deg, var(--ink) 0%, #081d24aa 9%, transparent 39%),
     linear-gradient(90deg, #071b23dc, #071b2370 37%, transparent 67%);
 }
-.hero__media--footage { --focal: 52% 24%; }
-@media (min-width: 821px) {
-  .hero__media--footage picture {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 62%;
-    mask-image: linear-gradient(90deg, transparent, #000 30%);
-  }
-}
-.hero__media--footage::after {
-  background: linear-gradient(0deg, var(--ink), #081d2480 15%, transparent 43%),
-    linear-gradient(90deg, #071b2330 43%, transparent 72%), linear-gradient(180deg, #07171d4a, transparent 32%);
-}
 .hero__copy { padding: calc(var(--header-height) + 1rem) var(--edge) clamp(6rem, 12vw, 12rem); }
 .hero h1 { font-size: clamp(5.1rem, 8.95vw, 9.85rem); line-height: .84; }
 .hero h1 span { display: block; }
@@ -339,8 +326,6 @@ html:has(.photo-dialog[open]) { overflow: hidden; }
   .hero { min-height: max(41.5rem, calc(100svh + .25rem)); align-items: end; }
   .hero__media { --focal: 50% 26%; }
   .hero__media::after { background: linear-gradient(180deg, #07171d20, transparent 32%, #071b2325 46%, #071b23e0 74%, var(--ink) 100%); }
-  .hero__media--footage { --focal: 49% 21%; }
-  .hero__media--footage::after { background: linear-gradient(180deg, #07171d6b, transparent 26%, #071b2325 45%, #071b23e8 74%, var(--ink) 100%); }
   .hero__copy { padding: clamp(22.5rem, 58svh, 34rem) var(--edge) 4.1rem; }
   .hero h1 { font-size: clamp(4.45rem, 15vw, 7.4rem); line-height: .83; }
   .hero__description { margin-top: .95rem; font-size: clamp(.97rem, 3.7vw, 1.28rem); }

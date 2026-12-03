@@ -87,6 +87,7 @@
   }
 
   .motion-enabled .hero__media img,
+  .motion-enabled .hero__media video,
   .motion-enabled .gallery-intro__photo img,
   .motion-enabled .story__media img,
   .motion-enabled .story__media video,
