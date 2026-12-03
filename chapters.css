@@ -156,7 +156,23 @@ main:focus { outline: none; }
 .music-lead .release__label { color: var(--chapter-gold); }
 .music-lead h1 { font-size: clamp(3.3rem, 6.8vw, 7.55rem); }
 .music-lead__note { max-width: 34ch; margin: 1rem 0 1.2rem; color: var(--chapter-foam); }
-.music-lead .platforms { margin-top: 1rem; }
+.music-lead .music-lead__platform-heading {
+  margin-top: 1.4rem;
+  color: var(--soft);
+  font-size: .87rem;
+  font-style: normal;
+  letter-spacing: .03em;
+}
+.music-lead .platforms { margin-top: .55rem; gap: .55rem; }
+.music-lead .platform-link {
+  min-height: 3rem;
+  justify-content: flex-start;
+  gap: .65rem;
+  padding-inline: clamp(.55rem, 2vw, .9rem);
+  border-radius: .65rem;
+  background: #09171c55;
+}
+.music-lead .platform-link img { width: 1.25rem; height: 1.25rem; flex: none; }
 
 .chapter-story, .action-section {
   display: grid;

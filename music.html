@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/fonts/spotify-mix-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=spotify-mix">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="chapters.css?v=footage-archive">
+  <link rel="stylesheet" href="chapters.css?v=streaming-links">
   <link rel="stylesheet" href="studio.css?v=zanzibar-film">
   <script src="site.js?v=studio-1" defer></script>
 </head>
@@ -62,11 +62,12 @@
           <p class="release__label">The single</p>
           <h1 id="release-title">Fly With Me <em>To Zanza</em></h1>
           <p class="music-lead__note">Boujie Black’s single brings together his Washington, D.C. roots and the island that inspired it.</p>
-          <div class="platforms" aria-label="Streaming platforms" role="group">
-            <a class="platform-link platform-link--badge" href="https://music.apple.com/us/album/fly-with-me-to-zanza-single/6820191866"><img class="platform-apple" src="assets/platforms/apple-music.svg" width="120" height="40" alt="Listen on Apple Music"></a>
-            <a class="platform-link platform-link--badge" href="https://open.spotify.com/track/4dZl6bspyz95wtsk9UaALz"><img class="platform-spotify" src="assets/platforms/spotify.png" width="80" height="24" alt="Spotify"></a>
-            <a class="platform-link" href="https://audiomack.com/boujieblack/song/fly-with-me-to-zanza"><img src="assets/platforms/audiomack.svg" width="22" height="20" alt="">Audiomack</a>
-            <a class="platform-link" href="https://www.deezer.com/album/1116181062"><img src="assets/platforms/deezer.svg" width="22" height="20" alt="">Deezer</a>
+          <h2 class="music-lead__platform-heading" id="streaming-title">Listen on</h2>
+          <div class="platforms" aria-labelledby="streaming-title" role="group">
+            <a class="platform-link" href="https://open.spotify.com/track/4dZl6bspyz95wtsk9UaALz"><img src="assets/platforms/spotify-icon.svg" width="24" height="24" alt="">Spotify</a>
+            <a class="platform-link" href="https://music.apple.com/us/album/fly-with-me-to-zanza-single/6820191866"><img src="assets/platforms/applemusic-icon.svg" width="24" height="24" alt="">Apple Music</a>
+            <a class="platform-link" href="https://audiomack.com/boujieblack/song/fly-with-me-to-zanza"><img src="assets/platforms/audiomack.svg" width="24" height="24" alt="">Audiomack</a>
+            <a class="platform-link" href="https://www.deezer.com/album/1116181062"><img src="assets/platforms/deezer.svg" width="24" height="24" alt="">Deezer</a>
           </div>
           <audio id="song-preview" src="assets/zanza-preview.mp3" preload="none"></audio>
           <noscript><a class="button button--outline" href="assets/zanza-preview.mp3">Play preview</a></noscript>

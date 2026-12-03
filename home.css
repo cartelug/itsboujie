@@ -58,6 +58,11 @@
 
 .index-page .hero .preview { margin-inline: auto; }
 
+.index-page .hero .motion-toggle { width: auto; height: auto; padding: .65rem .95rem; }
+.index-page .hero .motion-toggle:not(:focus-visible) { clip-path: inset(50%); }
+.index-page .hero .motion-toggle::before { display: none; }
+.index-page .hero .motion-toggle::after { content: attr(aria-label); }
+
 .home-chapters {
   background:
     radial-gradient(ellipse 95% 25% at 8% 27%, #23556655, #23556600 98%),
