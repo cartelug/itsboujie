@@ -13,7 +13,7 @@
 }
 
 .index-page .hero__media {
-  --focal: 50% 48%;
+  --focal: 50% 50%;
   inset: 0 0 auto;
   height: var(--hero-image-height);
   background: var(--home-dusk);
@@ -21,8 +21,8 @@
 
 .index-page .hero__media::after {
   background: linear-gradient(180deg,
-    #09131894 0%, #09131824 12%, #09131800 24%, #0b181d00 50%,
-    #0b181d20 62%, #0b181d98 76%, #0b181de8 91%, var(--home-dusk) 100%);
+    #0913189e 0%, #09131824 12%, #09131800 28%, #0b181d00 51%,
+    #0b181d26 60%, #0b181da8 76%, #0b181deb 91%, var(--home-dusk) 100%);
 }
 
 .index-page .hero__media :is(img, video) {
@@ -121,7 +121,7 @@
 
   .index-page .hero__actions .button { min-inline-size: 0; padding-inline: .5rem; }
 
-  .index-page .hero .motion-toggle { bottom: .75rem; }
+  .index-page .hero .motion-toggle { top: calc(var(--hero-image-height) - 8rem); bottom: auto; }
 
   .home-chapters .journey-card {
     min-height: clamp(12.25rem, 49vw, 19rem);
