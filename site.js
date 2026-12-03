@@ -172,6 +172,7 @@ function showIntro(name, outgoing = false) {
   intro.classList.toggle('intro--next', outgoing);
   skipIntro.hidden = outgoing;
   intro.hidden = false;
+  intro.dataset.destination = name.toLowerCase().replaceAll(' ', '-');
   introName.textContent = name;
   introStarted = performance.now();
 }
@@ -272,7 +273,7 @@ for (const scene of document.querySelectorAll('[data-motion-scene]')) {
     }
     const sourceChanged = source !== activeSource;
     if (sourceChanged) video.classList.remove('is-visible');
-    if (!inView || document.hidden || userPaused || isMenuOpen()) {
+    if (!inView || document.hidden || userPaused || isMenuOpen() || document.querySelector('.film-dialog[open]')) {
       video.pause();
       return;
     }
@@ -390,13 +391,20 @@ function setupSongPreview(audio) {
   releaseButton?.addEventListener('click', togglePlayback);
 
   audio.addEventListener('playing', () => {
+    document.body.classList.add('song-playing');
     if (preview) preview.hidden = false;
     setPreviewButton('Pause preview', true);
     updatePreview();
   });
 
-  audio.addEventListener('pause', () => { setPreviewButton('Play preview'); });
-  audio.addEventListener('ended', () => { setPreviewButton('Replay preview'); });
+  audio.addEventListener('pause', () => {
+    document.body.classList.remove('song-playing');
+    setPreviewButton('Play preview');
+  });
+  audio.addEventListener('ended', () => {
+    document.body.classList.remove('song-playing');
+    setPreviewButton('Replay preview');
+  });
   audio.addEventListener('loadedmetadata', updatePreview);
   audio.addEventListener('timeupdate', updatePreview);
   audio.addEventListener('error', showPreviewError);
@@ -630,6 +638,42 @@ if (filmFilters) {
   window.addEventListener('hashchange', revealLinkedFilm);
 }
 
+const screeningRoom = document.querySelector('[data-screening-room]');
+if (screeningRoom) {
+  const frames = [...screeningRoom.querySelectorAll('.screening-frame')];
+  const choices = document.createElement('div');
+  choices.className = 'screening-choices';
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', 'Choose a film');
+  const buttons = frames.map((frame, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const thumbnail = new Image();
+    thumbnail.alt = '';
+    thumbnail.loading = 'lazy';
+    thumbnail.src = 'assets/archive/' + frame.dataset.film + '-thumb.webp';
+    const label = document.createElement('span');
+    label.textContent = frame.dataset.label;
+    button.append(thumbnail, label);
+    button.addEventListener('click', () => {
+      frame.style.backgroundImage = 'url("' + thumbnail.src + '")';
+      frame.querySelector('img').loading = 'eager';
+      selectFrame(index);
+    });
+    choices.append(button);
+    return button;
+  });
+  function selectFrame(index) {
+    frames.forEach((frame, i) => {
+      frame.hidden = i !== index;
+      buttons[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  screeningRoom.append(choices);
+  selectFrame(0);
+  screeningRoom.classList.add('is-ready');
+}
+
 const filmDialog = document.querySelector('.film-dialog');
 if (filmDialog && typeof filmDialog.showModal === 'function') {
   const player = filmDialog.querySelector('video');
@@ -637,20 +681,51 @@ if (filmDialog && typeof filmDialog.showModal === 'function') {
   const errorMessage = filmDialog.querySelector('[data-film-error]');
   const fallback = filmDialog.querySelector('[data-film-fallback]');
   let opener;
+  let films = [];
+  let currentFilm = 0;
+  const controls = document.createElement('div');
+  controls.className = 'film-controls';
+  controls.innerHTML = '<button type="button" class="button button--outline" data-step="-1">Previous film</button><span aria-live="polite" aria-atomic="true"></span><button type="button" class="button button--outline" data-step="1">Next film</button>';
+  filmDialog.append(controls);
+  const position = controls.querySelector('span');
+
+  function playFilm(index) {
+    currentFilm = (index + films.length) % films.length;
+    const film = films[currentFilm];
+    title.textContent = film.dataset.filmTitle;
+    position.textContent = (currentFilm + 1) + ' / ' + films.length;
+    position.setAttribute('aria-label', title.textContent + ', film ' + (currentFilm + 1) + ' of ' + films.length);
+    errorMessage.hidden = true;
+    fallback.href = film.href;
+    const poster = film.querySelector('img');
+    player.poster = poster.currentSrc || poster.src;
+    player.src = film.href;
+    player.play().catch(() => {});
+  }
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-step]');
+    if (button) playFilm(currentFilm + Number(button.dataset.step));
+  });
+  filmDialog.addEventListener('keydown', event => {
+    if (event.target === player || event.altKey || event.metaKey || event.ctrlKey || films.length < 2) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (step) {
+      event.preventDefault();
+      playFilm(currentFilm + step);
+    }
+  });
 
   document.addEventListener('click', (event) => {
     const film = event.target.closest('a[data-film]');
     if (!film || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     opener = film;
-    title.textContent = film.dataset.filmTitle;
-    errorMessage.hidden = true;
-    fallback.href = film.href;
-    const poster = film.querySelector('img');
-    player.poster = poster.currentSrc || poster.src;
-    player.src = film.href;
+    const collection = film.closest('.screening-room, .films-grid') || film.parentElement;
+    films = [...collection.querySelectorAll('a[data-film]')].filter(link => !link.closest('[data-film-card][hidden]'));
+    controls.hidden = films.length < 2;
     filmDialog.showModal();
-    player.play().catch(() => {});
+    for (const update of backgroundUpdates) update();
+    playFilm(films.indexOf(film));
   });
 
   player.addEventListener('error', () => { errorMessage.hidden = false; });
@@ -663,5 +738,6 @@ if (filmDialog && typeof filmDialog.showModal === 'function') {
     player.removeAttribute('poster');
     player.load();
     opener?.focus({ preventScroll: true });
+    for (const update of backgroundUpdates) update();
   });
 }
