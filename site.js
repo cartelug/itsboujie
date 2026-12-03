@@ -397,6 +397,7 @@ function setupSongPreview(audio) {
     updatePreview();
   });
 
+  audio.addEventListener('waiting', () => document.body.classList.remove('song-playing'));
   audio.addEventListener('pause', () => {
     document.body.classList.remove('song-playing');
     setPreviewButton('Play preview');
@@ -645,6 +646,7 @@ if (screeningRoom) {
   choices.className = 'screening-choices';
   choices.setAttribute('role', 'group');
   choices.setAttribute('aria-label', 'Choose a film');
+  let frameRequest = 0;
   const buttons = frames.map((frame, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -657,8 +659,17 @@ if (screeningRoom) {
     button.append(thumbnail, label);
     button.addEventListener('click', () => {
       frame.style.backgroundImage = 'url("' + thumbnail.src + '")';
-      frame.querySelector('img').loading = 'eager';
-      selectFrame(index);
+      const image = frame.querySelector('img');
+      image.loading = 'eager';
+      const request = ++frameRequest;
+      const reveal = () => {
+        if (request !== frameRequest) return;
+        selectFrame(index);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          image.animate([{opacity: 0.35}, {opacity: 1}], {duration: 180, easing: 'ease-out'});
+        }
+      };
+      image.decode().then(reveal, reveal);
     });
     choices.append(button);
     return button;
@@ -723,6 +734,7 @@ if (filmDialog && typeof filmDialog.showModal === 'function') {
     const collection = film.closest('.screening-room, .films-grid') || film.parentElement;
     films = [...collection.querySelectorAll('a[data-film]')].filter(link => !link.closest('[data-film-card][hidden]'));
     controls.hidden = films.length < 2;
+    document.querySelector('#song-preview')?.pause();
     filmDialog.showModal();
     for (const update of backgroundUpdates) update();
     playFilm(films.indexOf(film));
