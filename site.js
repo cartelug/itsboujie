@@ -270,14 +270,15 @@ for (const scene of document.querySelectorAll('[data-motion-scene]')) {
       toggle.hidden = true;
       return;
     }
+    const sourceChanged = source !== activeSource;
+    if (sourceChanged) video.classList.remove('is-visible');
     if (!inView || document.hidden || userPaused || isMenuOpen()) {
       video.pause();
       return;
     }
-    if (source !== activeSource) {
-      video.classList.remove('is-visible');
-      toggle.hidden = true;
+    if (sourceChanged) {
       if (!still.complete) return;
+      toggle.hidden = true;
       activeSource = source;
       video.src = source;
     }
