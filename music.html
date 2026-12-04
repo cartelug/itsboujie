@@ -19,8 +19,10 @@
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="chapters.css?v=streaming-links">
   <link rel="stylesheet" href="studio.css?v=zanzibar-film">
-  <script src="site.js?v=shule1" defer></script>
+  <script src="site.js?v=r12" defer></script>
   <link rel="stylesheet" href="release.css?v=shule1">
+  <link rel="stylesheet" href="ui.css?v=r12">
+  <script src="choreography.js?v=r12" defer></script>
 </head>
 <body id="top" class="music-page" data-page-name="Music">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,17 +40,17 @@
         <span>Boujie Black</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
-        <svg class="menu-toggle__symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="menu-toggle__lines" d="M5 8h14M5 12h14M5 16h14"/><path class="menu-toggle__close" d="m6 6 12 12M18 6 6 18"/></svg>
+        <svg class="icon menu-toggle__symbol" aria-hidden="true" focusable="false"><use class="menu-toggle__lines" href="assets/icons.svg#i-menu"/><use class="menu-toggle__close" href="assets/icons.svg#i-close"/></svg>
         <span>Menu</span>
       </button>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="music.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17V6l11-2v11M9 17c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></svg>Music</a>
-        <a href="zanzibar.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17h18l-3 4H6l-3-4Zm10-14v11m-2-9-6 9h6m4-7 5 7h-5"/></svg>Zanzibar</a>
-        <a href="challenge.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7c3-4 6 4 9 0s6-4 9 0M3 12c3-4 6 4 9 0s6-4 9 0M3 17c3-4 6 4 9 0s6-4 9 0"/></svg>Challenge</a>
-        <a href="zanzashule.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6l6 3 6-3v-6"/></svg>Shule</a>
-        <a href="gallery.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>Gallery</a>
-        <a href="films.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 5 4-5 4Z"/></svg>Films</a>
-        <a class="nav-join" href="community.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Community</a>
+        <a href="music.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-record"/></svg>Music</a>
+        <a href="zanzibar.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-boat"/></svg>Zanzibar</a>
+        <a href="challenge.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-footsteps"/></svg>Challenge</a>
+        <a href="zanzashule.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-school"/></svg>Shule</a>
+        <a href="gallery.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-gallery"/></svg>Gallery</a>
+        <a href="films.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-film"/></svg>Films</a>
+        <a class="nav-join" href="community.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-people"/></svg>Community</a>
       </nav>
     </div>
   </header>
@@ -76,6 +78,7 @@
           <div class="release-player" id="release-player" hidden>
             <button class="release-player__toggle preview-toggle" id="release-preview-toggle" type="button" aria-label="Play preview" title="Play preview"></button>
             <div class="release-player__track">
+              <svg class="release-player__wave" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="wave-bar" d="M4 7v10"/><path class="wave-bar" d="M12 7v10"/><path class="wave-bar" d="M20 7v10"/><path class="wave-bar" d="M28 7v10"/><path class="wave-bar" d="M36 7v10"/><path class="wave-bar" d="M44 7v10"/><path class="wave-bar" d="M52 7v10"/><path class="wave-bar" d="M60 7v10"/><path class="wave-bar" d="M68 7v10"/><path class="wave-bar" d="M76 7v10"/><path class="wave-bar" d="M84 7v10"/><path class="wave-bar" d="M92 7v10"/><path class="wave-bar" d="M100 7v10"/><path class="wave-bar" d="M108 7v10"/><path class="wave-bar" d="M116 7v10"/></svg>
               <div class="release-player__meta">
                 <span>Song preview</span>
                 <span id="release-time" aria-hidden="true">0:00 / 0:24</span>
@@ -84,7 +87,7 @@
             </div>
           </div>
           <p class="release-player__message" id="release-preview-message" role="status" hidden></p>
-          <a class="download" href="https://itsboujie.com/wp-content/uploads/2026/11/Boujie_Black_Fly_With_Me_To_Zanza_320.mp3">Download MP3</a>
+          <a class="download" data-icon href="https://itsboujie.com/wp-content/uploads/2026/11/Boujie_Black_Fly_With_Me_To_Zanza_320.mp3"><svg class="icon icon--lead" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-download"/></svg>Download MP3</a>
         </div>
       </div>
     </section>
@@ -106,7 +109,7 @@
         <article class="film-card">
           <a class="film-card__poster" href="assets/archive/turntables.mp4" data-film="turntables" data-film-title="At the turntables" aria-label="Play At the turntables">
             <img src="assets/archive/turntables-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -115,7 +118,7 @@
         <article class="film-card">
           <a class="film-card__poster" href="assets/archive/drums-by-the-fire.mp4" data-film="drums-by-the-fire" data-film-title="Drumming beside the fire" aria-label="Play Drumming beside the fire">
             <img src="assets/archive/drums-by-the-fire-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>After dark</p>
@@ -124,7 +127,7 @@
         <article class="film-card">
           <a class="film-card__poster" href="assets/archive/dj-booth.mp4" data-film="dj-booth" data-film-title="The group at the DJ booth" aria-label="Play The group at the DJ booth">
             <img src="assets/archive/dj-booth-thumb.webp" width="460" height="323" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -135,21 +138,21 @@
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/dancing-on-deck.webp" aria-label="Enlarge Keeping time on deck" data-photo data-photo-group="field-notes">
             <img src="assets/archive/dancing-on-deck-thumb.webp" width="460" height="319" alt="Keeping time on deck" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Keeping time on deck</figcaption>
         </figure>
         <figure class="gallery-card">
           <a class="photo-link" href="assets/gallery/129.webp" aria-label="Enlarge Looking up at the balcony" data-photo data-photo-group="field-notes">
             <img src="assets/gallery/129-thumb.webp" width="292" height="520" alt="Looking up at the balcony" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Looking up at the balcony</figcaption>
         </figure>
         <figure class="gallery-card">
           <a class="photo-link" href="assets/edition/veranda.webp" aria-label="Enlarge Looking out from the veranda" data-photo data-photo-group="field-notes">
             <img src="assets/edition/veranda-small.webp" width="349" height="620" alt="Looking out from the veranda" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Looking out from the veranda</figcaption>
         </figure>
@@ -158,10 +161,10 @@
     <dialog class="film-dialog" aria-labelledby="film-dialog-title">
       <div class="film-dialog__bar">
         <h2 id="film-dialog-title"></h2>
-        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+        <form method="dialog"><button type="submit" class="button button--outline button--icon" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"/></svg><span>Close</span></button></form>
       </div>
       <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
-      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+      <p role="status" hidden data-film-error><svg class="icon icon--inline" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-replay"/></svg>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
     </dialog>
   </main>
 
@@ -169,12 +172,12 @@
     <div class="photo-dialog__inner">
       <div class="photo-dialog__bar">
         <p id="photo-caption" aria-live="polite"></p>
-        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+        <form method="dialog"><button class="button button--outline button--icon" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"/></svg><span>Close</span></button></form>
       </div>
       <img alt="">
       <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
-        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
-        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+        <button class="button button--outline button--icon" type="button" data-direction="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-previous"/></svg><span>Previous photo</span></button>
+        <button class="button button--outline button--icon button--trail" type="button" data-direction="1"><span>Next photo</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"/></svg></button>
       </div>
     </div>
   </dialog>
@@ -187,9 +190,9 @@
           <span>Boujie Black</span>
         </a>
         <nav aria-label="Social and contact">
-          <a href="https://www.instagram.com/boujieblack1/">Instagram</a>
-          <a href="https://www.tiktok.com/@boujie.black">TikTok</a>
-          <a href="mailto:boujieblack@itsboujie.com">Contact</a>
+          <a href="https://www.instagram.com/boujieblack1/">Instagram<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://www.tiktok.com/@boujie.black">TikTok<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="mailto:boujieblack@itsboujie.com"><svg class="icon icon--lead" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-envelope"/></svg>Contact</a>
         </nav>
       </div>
       <nav class="footer-pages" aria-label="Explore ItsBoujie">
@@ -206,9 +209,9 @@
       <div class="site-footer__utility">
         <small>© 2026 Boujie Black</small>
         <nav aria-label="Member links">
-          <a href="https://itsboujie.com/members/">Members</a>
-          <a href="https://itsboujie.com/register/">Create a profile</a>
-          <a href="https://itsboujie.com/wp-login.php?redirect_to=https%3A%2F%2Fitsboujie.com%2F">Log in</a>
+          <a href="https://itsboujie.com/members/">Members<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://itsboujie.com/register/">Create a profile<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://itsboujie.com/wp-login.php?redirect_to=https%3A%2F%2Fitsboujie.com%2F">Log in<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
           <button class="text-button" type="button" id="replay-intro" hidden>Replay intro</button>
         </nav>
       </div>

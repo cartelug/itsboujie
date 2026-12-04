@@ -19,8 +19,10 @@
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="chapters.css?v=footage-archive">
   <link rel="stylesheet" href="studio.css?v=zanzibar-film">
-  <script src="site.js?v=shule1" defer></script>
+  <script src="site.js?v=r12" defer></script>
   <link rel="stylesheet" href="release.css?v=shule1">
+  <link rel="stylesheet" href="ui.css?v=r12">
+  <script src="choreography.js?v=r12" defer></script>
 </head>
 <body id="top" class="films-page" data-page-name="Films">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,17 +40,17 @@
         <span>Boujie Black</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
-        <svg class="menu-toggle__symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="menu-toggle__lines" d="M5 8h14M5 12h14M5 16h14"/><path class="menu-toggle__close" d="m6 6 12 12M18 6 6 18"/></svg>
+        <svg class="icon menu-toggle__symbol" aria-hidden="true" focusable="false"><use class="menu-toggle__lines" href="assets/icons.svg#i-menu"/><use class="menu-toggle__close" href="assets/icons.svg#i-close"/></svg>
         <span>Menu</span>
       </button>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="music.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17V6l11-2v11M9 17c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></svg>Music</a>
-        <a href="zanzibar.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17h18l-3 4H6l-3-4Zm10-14v11m-2-9-6 9h6m4-7 5 7h-5"/></svg>Zanzibar</a>
-        <a href="challenge.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7c3-4 6 4 9 0s6-4 9 0M3 12c3-4 6 4 9 0s6-4 9 0M3 17c3-4 6 4 9 0s6-4 9 0"/></svg>Challenge</a>
-        <a href="zanzashule.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6l6 3 6-3v-6"/></svg>Shule</a>
-        <a href="gallery.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>Gallery</a>
-        <a href="films.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 5 4-5 4Z"/></svg>Films</a>
-        <a class="nav-join" href="community.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Community</a>
+        <a href="music.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-record"/></svg>Music</a>
+        <a href="zanzibar.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-boat"/></svg>Zanzibar</a>
+        <a href="challenge.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-footsteps"/></svg>Challenge</a>
+        <a href="zanzashule.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-school"/></svg>Shule</a>
+        <a href="gallery.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-gallery"/></svg>Gallery</a>
+        <a href="films.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-film"/></svg>Films</a>
+        <a class="nav-join" href="community.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-people"/></svg>Community</a>
       </nav>
     </div>
   </header>
@@ -71,20 +73,20 @@
       <div class="films-heading"><h2 id="film-list-title">Watch the clips</h2></div>
       <div class="film-toolbar">
         <div class="gallery-filters" role="group" aria-label="Filter films" data-film-filters hidden>
-          <button type="button" data-filter="all" aria-controls="film-grid" aria-pressed="true">All</button>
-          <button type="button" data-filter="street" aria-controls="film-grid" aria-pressed="false">Stone Town &amp; streets</button>
-          <button type="button" data-filter="coast" aria-controls="film-grid" aria-pressed="false">Coast &amp; water</button>
-          <button type="button" data-filter="people" aria-controls="film-grid" aria-pressed="false">People &amp; dance</button>
-          <button type="button" data-filter="night" aria-controls="film-grid" aria-pressed="false">After dark</button>
+          <button type="button" data-filter="all" aria-controls="film-grid" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-spark"/></svg>All</button>
+          <button type="button" data-filter="street" aria-controls="film-grid" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-door"/></svg>Stone Town &amp; streets</button>
+          <button type="button" data-filter="coast" aria-controls="film-grid" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-tide"/></svg>Coast &amp; water</button>
+          <button type="button" data-filter="people" aria-controls="film-grid" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-people"/></svg>People &amp; dance</button>
+          <button type="button" data-filter="night" aria-controls="film-grid" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-moon"/></svg>After dark</button>
         </div>
         <p class="gallery-status" role="status" data-film-status>58 clips</p>
       </div>
       <div class="films-grid" id="film-grid">
-        <article class="film-card" id="zanza-shule" data-film-card data-category="people"><a class="film-card__poster" href="assets/shule-film.mp4" data-film="zanza-shule" data-film-title="Zanza Shule" aria-label="Play Zanza Shule"><img src="assets/shule-cover.webp" alt="Zanza Shule campaign cover" loading="lazy"><span class="film-card__play" aria-hidden="true"></span></a><p>School edition</p><h3>Zanza Shule</h3><a href="zanzashule.html">School challenge details →</a></article>
+        <article class="film-card" id="zanza-shule" data-film-card data-category="people"><a class="film-card__poster" href="assets/shule-film.mp4" data-film="zanza-shule" data-film-title="Zanza Shule" aria-label="Play Zanza Shule"><img src="assets/shule-cover.webp" alt="Zanza Shule campaign cover" loading="lazy"><span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span></a><p>School edition</p><h3>Zanza Shule</h3><a href="zanzashule.html">School challenge details →</a></article>
         <article class="film-card" id="kendwa-beach-set" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/kendwa-beach-set.mp4" data-film="kendwa-beach-set" data-film-title="Flips on Kendwa Beach" aria-label="Play Flips on Kendwa Beach">
             <img src="assets/archive/kendwa-beach-set-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -93,7 +95,7 @@
         <article class="film-card" id="market-lane" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/edition/market-lane.mp4" data-film="market-lane" data-film-title="Through the market lane" aria-label="Play Through the market lane">
             <img src="assets/edition/market-lane-small.webp" width="349" height="620" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>Stone Town</p>
@@ -102,7 +104,7 @@
         <article class="film-card" id="market-dance" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/market-dance.mp4" data-film="market-dance" data-film-title="Dancing together under the market roof" aria-label="Play Dancing together under the market roof">
             <img src="assets/archive/market-dance-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
@@ -111,7 +113,7 @@
         <article class="film-card" id="bonfire" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/edition/bonfire.mp4" data-film="bonfire" data-film-title="Around the bonfire" aria-label="Play Around the bonfire">
             <img src="assets/edition/bonfire-small.webp" width="620" height="349" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>After dark</p>
@@ -120,7 +122,7 @@
         <article class="film-card" id="harbour-walk" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/harbour-walk.mp4" data-film="harbour-walk" data-film-title="Walking the harbour wall" aria-label="Play Walking the harbour wall">
             <img src="assets/archive/harbour-walk-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Coast &amp; water</p>
@@ -129,7 +131,7 @@
         <article class="film-card" id="welcome-at-stall" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/welcome-at-stall.mp4" data-film="welcome-at-stall" data-film-title="A welcome at the woven-goods stall" aria-label="Play A welcome at the woven-goods stall">
             <img src="assets/archive/welcome-at-stall-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
@@ -138,7 +140,7 @@
         <article class="film-card" id="old-fort" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/edition/old-fort.mp4" data-film="old-fort" data-film-title="Outside the Old Fort" aria-label="Play Outside the Old Fort">
             <img src="assets/edition/old-fort-small.webp" width="620" height="349" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:03</span>
           </a>
           <p>Stone Town</p>
@@ -147,7 +149,7 @@
         <article class="film-card" id="dancing-on-deck" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/dancing-on-deck.mp4" data-film="dancing-on-deck" data-film-title="Keeping time on deck" aria-label="Play Keeping time on deck">
             <img src="assets/archive/dancing-on-deck-thumb.webp" width="460" height="319" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -156,7 +158,7 @@
         <article class="film-card" id="fire-show" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/edition/fire-show.mp4" data-film="fire-show" data-film-title="Firelight on the sand" aria-label="Play Firelight on the sand">
             <img src="assets/edition/fire-show-small.webp" width="349" height="620" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>After dark</p>
@@ -165,7 +167,7 @@
         <article class="film-card" id="street-greeting" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/street-greeting.mp4" data-film="street-greeting" data-film-title="A greeting on a Stone Town side street" aria-label="Play A greeting on a Stone Town side street">
             <img src="assets/archive/street-greeting-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
@@ -174,7 +176,7 @@
         <article class="film-card" id="mama-smiling" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/mama-smiling.mp4" data-film="mama-smiling" data-film-title="Mama Smiling among the baskets" aria-label="Play Mama Smiling among the baskets">
             <img src="assets/archive/mama-smiling-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
@@ -183,7 +185,7 @@
         <article class="film-card" id="palm-garden" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/palm-garden.mp4" data-film="palm-garden" data-film-title="Across the palm garden" aria-label="Play Across the palm garden">
             <img src="assets/archive/palm-garden-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Coast &amp; water</p>
@@ -192,7 +194,7 @@
         <article class="film-card" id="seawall" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/edition/seawall.mp4" data-film="seawall" data-film-title="Beyond the seawall" aria-label="Play Beyond the seawall">
             <img src="assets/edition/seawall-small.webp" width="349" height="620" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>Coast</p>
@@ -201,7 +203,7 @@
         <article class="film-card" id="deck-dance" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/edition/deck-dance.mp4" data-film="deck-dance" data-film-title="Dance on deck" aria-label="Play Dance on deck">
             <img src="assets/edition/deck-dance-small.webp" width="349" height="620" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>On the water</p>
@@ -210,7 +212,7 @@
         <article class="film-card" id="veranda" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/edition/veranda.mp4" data-film="veranda" data-film-title="Looking out from the veranda" aria-label="Play Looking out from the veranda">
             <img src="assets/edition/veranda-small.webp" width="349" height="620" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>Coast</p>
@@ -219,7 +221,7 @@
         <article class="film-card" id="kendwa" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/edition/kendwa.mp4" data-film="kendwa" data-film-title="The Kendwa acrobats" aria-label="Play The Kendwa acrobats">
             <img src="assets/edition/kendwa-small.webp" width="349" height="620" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Kendwa</p>
@@ -228,7 +230,7 @@
         <article class="film-card" id="painted-shopfront" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/painted-shopfront.mp4" data-film="painted-shopfront" data-film-title="Painted portraits at the shopfront" aria-label="Play Painted portraits at the shopfront">
             <img src="assets/archive/painted-shopfront-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -237,7 +239,7 @@
         <article class="film-card" id="green-tuk-tuk" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/green-tuk-tuk.mp4" data-film="green-tuk-tuk" data-film-title="Stepping out of the green tuk-tuk" aria-label="Play Stepping out of the green tuk-tuk">
             <img src="assets/archive/green-tuk-tuk-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -246,7 +248,7 @@
         <article class="film-card" id="palm-shadows" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/palm-shadows.mp4" data-film="palm-shadows" data-film-title="Palm shadows across the road" aria-label="Play Palm shadows across the road">
             <img src="assets/archive/palm-shadows-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -255,7 +257,7 @@
         <article class="film-card" id="jambiani-sign" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/jambiani-sign.mp4" data-film="jambiani-sign" data-film-title="At the Jambiani sign" aria-label="Play At the Jambiani sign">
             <img src="assets/archive/jambiani-sign-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -264,7 +266,7 @@
         <article class="film-card" id="basket-stall" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/basket-stall.mp4" data-film="basket-stall" data-film-title="The basket stall from the street" aria-label="Play The basket stall from the street">
             <img src="assets/archive/basket-stall-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -273,7 +275,7 @@
         <article class="film-card" id="workshop-doorway" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/workshop-doorway.mp4" data-film="workshop-doorway" data-film-title="From the lane into the workshop" aria-label="Play From the lane into the workshop">
             <img src="assets/archive/workshop-doorway-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -282,7 +284,7 @@
         <article class="film-card" id="palm-lined-road" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/palm-lined-road.mp4" data-film="palm-lined-road" data-film-title="Along the palm-lined road" aria-label="Play Along the palm-lined road">
             <img src="assets/archive/palm-lined-road-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -291,7 +293,7 @@
         <article class="film-card" id="wooden-balcony" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/wooden-balcony.mp4" data-film="wooden-balcony" data-film-title="The long wooden balcony" aria-label="Play The long wooden balcony">
             <img src="assets/archive/wooden-balcony-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -300,7 +302,7 @@
         <article class="film-card" id="painted-map" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/painted-map.mp4" data-film="painted-map" data-film-title="The courtyard and its painted map" aria-label="Play The courtyard and its painted map">
             <img src="assets/archive/painted-map-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -309,7 +311,7 @@
         <article class="film-card" id="handmade-jewelry" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/handmade-jewelry.mp4" data-film="handmade-jewelry" data-film-title="Looking along the jewelry display" aria-label="Play Looking along the jewelry display">
             <img src="assets/archive/handmade-jewelry-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -318,7 +320,7 @@
         <article class="film-card" id="wall-sculptures" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/wall-sculptures.mp4" data-film="wall-sculptures" data-film-title="Inside the sculpture room" aria-label="Play Inside the sculpture room">
             <img src="assets/archive/wall-sculptures-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -327,7 +329,7 @@
         <article class="film-card" id="market-end" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/market-end.mp4" data-film="market-end" data-film-title="From the far end of the covered market" aria-label="Play From the far end of the covered market">
             <img src="assets/archive/market-end-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -336,7 +338,7 @@
         <article class="film-card" id="market-awning" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/market-awning.mp4" data-film="market-awning" data-film-title="Beneath the red market awning" aria-label="Play Beneath the red market awning">
             <img src="assets/archive/market-awning-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -345,7 +347,7 @@
         <article class="film-card" id="carved-facades" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/carved-facades.mp4" data-film="carved-facades" data-film-title="Carved façades from the lane" aria-label="Play Carved façades from the lane">
             <img src="assets/archive/carved-facades-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -354,7 +356,7 @@
         <article class="film-card" id="stone-balcony" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/stone-balcony.mp4" data-film="stone-balcony" data-film-title="Looking up at the Stone Town balcony" aria-label="Play Looking up at the Stone Town balcony">
             <img src="assets/archive/stone-balcony-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -363,7 +365,7 @@
         <article class="film-card" id="carved-doorways" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/carved-doorways.mp4" data-film="carved-doorways" data-film-title="Between carved doorways" aria-label="Play Between carved doorways">
             <img src="assets/archive/carved-doorways-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -372,7 +374,7 @@
         <article class="film-card" id="brass-showroom" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/brass-showroom.mp4" data-film="brass-showroom" data-film-title="Brass and carved wood in the showroom" aria-label="Play Brass and carved wood in the showroom">
             <img src="assets/archive/brass-showroom-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -381,7 +383,7 @@
         <article class="film-card" id="timber-lane" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/timber-lane.mp4" data-film="timber-lane" data-film-title="Under the timber supports" aria-label="Play Under the timber supports">
             <img src="assets/archive/timber-lane-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -390,16 +392,25 @@
         <article class="film-card" id="fort-portrait" data-film-card data-category="street">
           <a class="film-card__poster" href="assets/archive/fort-portrait.mp4" data-film="fort-portrait" data-film-title="A masked portrait by the stone wall" aria-label="Play A masked portrait by the stone wall">
             <img src="assets/archive/fort-portrait-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Stone Town &amp; streets</p>
           <h3>A masked portrait by the stone wall</h3>
         </article>
+        <article class="film-card" id="football-stands" data-film-card data-category="street">
+          <a class="film-card__poster" href="assets/archive/football-stands.mp4" data-film="football-stands" data-film-title="Football from the stands" aria-label="Play Football from the stands">
+            <img src="assets/archive/football-stands-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
+            <span class="film-card__duration" aria-hidden="true">0:07</span>
+          </a>
+          <p>Stone Town &amp; streets</p>
+          <h3>Football from the stands</h3>
+        </article>
         <article class="film-card" id="waterfront-stage" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/waterfront-stage.mp4" data-film="waterfront-stage" data-film-title="Steps by the waterfront stage" aria-label="Play Steps by the waterfront stage">
             <img src="assets/archive/waterfront-stage-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Coast &amp; water</p>
@@ -408,7 +419,7 @@
         <article class="film-card" id="beach-umbrellas" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/beach-umbrellas.mp4" data-film="beach-umbrellas" data-film-title="Beach umbrellas in the afternoon" aria-label="Play Beach umbrellas in the afternoon">
             <img src="assets/archive/beach-umbrellas-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Coast &amp; water</p>
@@ -417,7 +428,7 @@
         <article class="film-card" id="kendwa-sign" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/kendwa-sign.mp4" data-film="kendwa-sign" data-film-title="The Kendwa Rocks sign" aria-label="Play The Kendwa Rocks sign">
             <img src="assets/archive/kendwa-sign-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Coast &amp; water</p>
@@ -426,7 +437,7 @@
         <article class="film-card" id="veranda-benches" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/veranda-benches.mp4" data-film="veranda-benches" data-film-title="Past the veranda benches" aria-label="Play Past the veranda benches">
             <img src="assets/archive/veranda-benches-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Coast &amp; water</p>
@@ -435,7 +446,7 @@
         <article class="film-card" id="woven-roof" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/woven-roof.mp4" data-film="woven-roof" data-film-title="Plants beneath a woven roof" aria-label="Play Plants beneath a woven roof">
             <img src="assets/archive/woven-roof-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Coast &amp; water</p>
@@ -444,7 +455,7 @@
         <article class="film-card" id="shaded-waterfront" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/shaded-waterfront.mp4" data-film="shaded-waterfront" data-film-title="A shaded table by the water" aria-label="Play A shaded table by the water">
             <img src="assets/archive/shaded-waterfront-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Coast &amp; water</p>
@@ -453,7 +464,7 @@
         <article class="film-card" id="pavilion-and-water" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/pavilion-and-water.mp4" data-film="pavilion-and-water" data-film-title="From the pavilion to the water" aria-label="Play From the pavilion to the water">
             <img src="assets/archive/pavilion-and-water-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Coast &amp; water</p>
@@ -462,16 +473,52 @@
         <article class="film-card" id="pool-palms" data-film-card data-category="coast">
           <a class="film-card__poster" href="assets/archive/pool-palms.mp4" data-film="pool-palms" data-film-title="Above the pool and the palms" aria-label="Play Above the pool and the palms">
             <img src="assets/archive/pool-palms-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Coast &amp; water</p>
           <h3>Above the pool and the palms</h3>
         </article>
+        <article class="film-card" id="infinity-edge" data-film-card data-category="coast">
+          <a class="film-card__poster" href="assets/archive/infinity-edge.mp4" data-film="infinity-edge" data-film-title="Infinity edge" aria-label="Play Infinity edge">
+            <img src="assets/archive/infinity-edge-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
+            <span class="film-card__duration" aria-hidden="true">0:04</span>
+          </a>
+          <p>Coast &amp; water</p>
+          <h3>Infinity edge</h3>
+        </article>
+        <article class="film-card" id="paddle-out" data-film-card data-category="coast">
+          <a class="film-card__poster" href="assets/archive/paddle-out.mp4" data-film="paddle-out" data-film-title="Paddling the infinity edge" aria-label="Play Paddling the infinity edge">
+            <img src="assets/archive/paddle-out-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
+            <span class="film-card__duration" aria-hidden="true">0:12</span>
+          </a>
+          <p>Coast &amp; water</p>
+          <h3>Paddling the infinity edge</h3>
+        </article>
+        <article class="film-card" id="paddle-back" data-film-card data-category="coast">
+          <a class="film-card__poster" href="assets/archive/paddle-back.mp4" data-film="paddle-back" data-film-title="Paddling back in" aria-label="Play Paddling back in">
+            <img src="assets/archive/paddle-back-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
+            <span class="film-card__duration" aria-hidden="true">0:12</span>
+          </a>
+          <p>Coast &amp; water</p>
+          <h3>Paddling back in</h3>
+        </article>
+        <article class="film-card" id="forodhani-leap" data-film-card data-category="coast">
+          <a class="film-card__poster" href="assets/archive/forodhani-leap.mp4" data-film="forodhani-leap" data-film-title="Leap off the Forodhani wall" aria-label="Play Leap off the Forodhani wall">
+            <img src="assets/archive/forodhani-leap-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
+            <span class="film-card__duration" aria-hidden="true">0:11</span>
+          </a>
+          <p>Coast &amp; water</p>
+          <h3>Leap off the Forodhani wall</h3>
+        </article>
         <article class="film-card" id="dance-in-66" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/dance-in-66.mp4" data-film="dance-in-66" data-film-title="Dancing in the number 66 jersey" aria-label="Play Dancing in the number 66 jersey">
             <img src="assets/archive/dance-in-66-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
@@ -480,7 +527,7 @@
         <article class="film-card" id="artisans-at-work" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/artisans-at-work.mp4" data-film="artisans-at-work" data-film-title="A moment with the makers" aria-label="Play A moment with the makers">
             <img src="assets/archive/artisans-at-work-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
@@ -489,7 +536,7 @@
         <article class="film-card" id="group-on-the-lane" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/group-on-the-lane.mp4" data-film="group-on-the-lane" data-film-title="Together in the sunlit lane" aria-label="Play Together in the sunlit lane">
             <img src="assets/archive/group-on-the-lane-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:04</span>
           </a>
           <p>People &amp; dance</p>
@@ -498,7 +545,7 @@
         <article class="film-card" id="outdoor-rehearsal" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/outdoor-rehearsal.mp4" data-film="outdoor-rehearsal" data-film-title="An open-air dance rehearsal" aria-label="Play An open-air dance rehearsal">
             <img src="assets/archive/outdoor-rehearsal-thumb.webp" width="460" height="359" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -507,7 +554,7 @@
         <article class="film-card" id="turntables" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/turntables.mp4" data-film="turntables" data-film-title="At the turntables" aria-label="Play At the turntables">
             <img src="assets/archive/turntables-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -516,7 +563,7 @@
         <article class="film-card" id="dj-booth" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/dj-booth.mp4" data-film="dj-booth" data-film-title="The group at the DJ booth" aria-label="Play The group at the DJ booth">
             <img src="assets/archive/dj-booth-thumb.webp" width="460" height="323" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -525,7 +572,7 @@
         <article class="film-card" id="cabana" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/cabana.mp4" data-film="cabana" data-film-title="At the beach cabana" aria-label="Play At the beach cabana">
             <img src="assets/archive/cabana-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>People &amp; dance</p>
@@ -534,7 +581,7 @@
         <article class="film-card" id="bao" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/bao.mp4" data-film="bao" data-film-title="A game of Bao in Stone Town" aria-label="Play A game of Bao in Stone Town">
             <img src="assets/archive/bao-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
@@ -543,16 +590,25 @@
         <article class="film-card" id="deck-step" data-film-card data-category="people">
           <a class="film-card__poster" href="assets/archive/deck-step.mp4" data-film="deck-step" data-film-title="Taking turns on deck" aria-label="Play Taking turns on deck">
             <img src="assets/archive/deck-step-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>People &amp; dance</p>
           <h3>Taking turns on deck</h3>
         </article>
+        <article class="film-card" id="dj-by-the-sea" data-film-card data-category="people">
+          <a class="film-card__poster" href="assets/archive/dj-by-the-sea.mp4" data-film="dj-by-the-sea" data-film-title="DJ set by the sea" aria-label="Play DJ set by the sea">
+            <img src="assets/archive/dj-by-the-sea-thumb.webp" width="460" height="259" alt="" loading="lazy" decoding="async">
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
+            <span class="film-card__duration" aria-hidden="true">0:11</span>
+          </a>
+          <p>People &amp; dance</p>
+          <h3>DJ set by the sea</h3>
+        </article>
         <article class="film-card" id="fire-ring" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/archive/fire-ring.mp4" data-film="fire-ring" data-film-title="Looking into the fire ring" aria-label="Play Looking into the fire ring">
             <img src="assets/archive/fire-ring-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>After dark</p>
@@ -561,7 +617,7 @@
         <article class="film-card" id="drums-by-the-fire" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/archive/drums-by-the-fire.mp4" data-film="drums-by-the-fire" data-film-title="Drumming beside the fire" aria-label="Play Drumming beside the fire">
             <img src="assets/archive/drums-by-the-fire-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>After dark</p>
@@ -570,7 +626,7 @@
         <article class="film-card" id="after-dark-path" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/archive/after-dark-path.mp4" data-film="after-dark-path" data-film-title="Along the path under floodlights" aria-label="Play Along the path under floodlights">
             <img src="assets/archive/after-dark-path-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>After dark</p>
@@ -579,7 +635,7 @@
         <article class="film-card" id="purple-venue" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/archive/purple-venue.mp4" data-film="purple-venue" data-film-title="Under the purple lights" aria-label="Play Under the purple lights">
             <img src="assets/archive/purple-venue-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>After dark</p>
@@ -588,7 +644,7 @@
         <article class="film-card" id="fire-show-wide" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/archive/fire-show-wide.mp4" data-film="fire-show-wide" data-film-title="The fire show from the side" aria-label="Play The fire show from the side">
             <img src="assets/archive/fire-show-wide-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>After dark</p>
@@ -597,7 +653,7 @@
         <article class="film-card" id="night-reflections" data-film-card data-category="night">
           <a class="film-card__poster" href="assets/archive/night-reflections.mp4" data-film="night-reflections" data-film-title="Water reflections outside NIA" aria-label="Play Water reflections outside NIA">
             <img src="assets/archive/night-reflections-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>After dark</p>
@@ -609,10 +665,10 @@
     <dialog class="film-dialog" aria-labelledby="film-dialog-title">
       <div class="film-dialog__bar">
         <h2 id="film-dialog-title"></h2>
-        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+        <form method="dialog"><button type="submit" class="button button--outline button--icon" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"/></svg><span>Close</span></button></form>
       </div>
       <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
-      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="#watch">Open the video file</a>.</p>
+      <p role="status" hidden data-film-error><svg class="icon icon--inline" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-replay"/></svg>Couldn’t play this clip. <a data-film-fallback href="#watch">Open the video file</a>.</p>
     </dialog>
 
     <section class="section-wrap route-collection chapter-related">
@@ -620,13 +676,13 @@
       <div class="journey-grid">
         <a class="journey-card " href="gallery.html">
           <picture><img src="assets/gallery/088.webp" width="1536" height="864" alt="" loading="lazy" decoding="async"></picture>
-          <span class="journey-card__copy"><strong>Zanzibar in frames</strong><span>Browse the photo archive.</span></span>
-          <span class="journey-card__arrow" aria-hidden="true">↗</span>
+          <span class="journey-card__copy"><svg class="icon journey-card__motif" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-gallery"/></svg><strong>Zanzibar in frames</strong><span>Browse the photo archive.</span></span>
+          <span class="journey-card__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"/></svg></span>
         </a>
         <a class="journey-card " href="campaign-art.html">
           <picture><img src="assets/zanza-wide.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></picture>
-          <span class="journey-card__copy"><strong>Campaign art</strong><span>Explore the illustrated side of the single.</span></span>
-          <span class="journey-card__arrow" aria-hidden="true">↗</span>
+          <span class="journey-card__copy"><svg class="icon journey-card__motif" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-spark"/></svg><strong>Campaign art</strong><span>Explore the illustrated side of the single.</span></span>
+          <span class="journey-card__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"/></svg></span>
         </a>
       </div>
     </section>
@@ -640,28 +696,28 @@
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/stone-balcony.webp" aria-label="Enlarge Looking up at the Stone Town balcony" data-photo data-photo-group="field-notes">
             <img src="assets/archive/stone-balcony-thumb.webp" width="259" height="460" alt="Looking up at the Stone Town balcony" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Looking up at the Stone Town balcony</figcaption>
         </figure>
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/harbour-walk.webp" aria-label="Enlarge Walking the harbour wall" data-photo data-photo-group="field-notes">
             <img src="assets/archive/harbour-walk-thumb.webp" width="259" height="460" alt="Walking the harbour wall" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Walking the harbour wall</figcaption>
         </figure>
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/kendwa-beach-set.webp" aria-label="Enlarge Flips on Kendwa Beach" data-photo data-photo-group="field-notes">
             <img src="assets/archive/kendwa-beach-set-thumb.webp" width="460" height="259" alt="Flips on Kendwa Beach" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Flips on Kendwa Beach</figcaption>
         </figure>
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/firelight-performance.webp" aria-label="Enlarge A performance in the firelight" data-photo data-photo-group="field-notes">
             <img src="assets/archive/firelight-performance-thumb.webp" width="259" height="460" alt="A performance in the firelight" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>A performance in the firelight</figcaption>
         </figure>
@@ -673,12 +729,12 @@
     <div class="photo-dialog__inner">
       <div class="photo-dialog__bar">
         <p id="photo-caption" aria-live="polite"></p>
-        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+        <form method="dialog"><button class="button button--outline button--icon" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"/></svg><span>Close</span></button></form>
       </div>
       <img alt="">
       <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
-        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
-        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+        <button class="button button--outline button--icon" type="button" data-direction="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-previous"/></svg><span>Previous photo</span></button>
+        <button class="button button--outline button--icon button--trail" type="button" data-direction="1"><span>Next photo</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"/></svg></button>
       </div>
     </div>
   </dialog>
@@ -691,9 +747,9 @@
           <span>Boujie Black</span>
         </a>
         <nav aria-label="Social and contact">
-          <a href="https://www.instagram.com/boujieblack1/">Instagram</a>
-          <a href="https://www.tiktok.com/@boujie.black">TikTok</a>
-          <a href="mailto:boujieblack@itsboujie.com">Contact</a>
+          <a href="https://www.instagram.com/boujieblack1/">Instagram<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://www.tiktok.com/@boujie.black">TikTok<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="mailto:boujieblack@itsboujie.com"><svg class="icon icon--lead" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-envelope"/></svg>Contact</a>
         </nav>
       </div>
       <nav class="footer-pages" aria-label="Explore ItsBoujie">
@@ -710,9 +766,9 @@
       <div class="site-footer__utility">
         <small>© 2026 Boujie Black</small>
         <nav aria-label="Member links">
-          <a href="https://itsboujie.com/members/">Members</a>
-          <a href="https://itsboujie.com/register/">Create a profile</a>
-          <a href="https://itsboujie.com/wp-login.php?redirect_to=https%3A%2F%2Fitsboujie.com%2F">Log in</a>
+          <a href="https://itsboujie.com/members/">Members<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://itsboujie.com/register/">Create a profile<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://itsboujie.com/wp-login.php?redirect_to=https%3A%2F%2Fitsboujie.com%2F">Log in<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
           <button class="text-button" type="button" id="replay-intro" hidden>Replay intro</button>
         </nav>
       </div>

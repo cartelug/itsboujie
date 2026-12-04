@@ -114,7 +114,7 @@ leadScene?.addEventListener('pointerleave', () => {
   scheduleNavigation();
 });
 
-const sectionPieces = document.querySelectorAll('.gallery-section > h2, .gallery-toolbar, .art-section__heading, .art-film, .art-contact, .site-footer__main, .site-footer__utility, .journey-card, .chapter-story__pictures, .action-section > *, .footage-panel__heading');
+const sectionPieces = document.querySelectorAll('.gallery-section > h2, .gallery-toolbar, .site-footer__main, .site-footer__utility, .action-section > div:first-child');
 if ('IntersectionObserver' in window) {
   const revealSections = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
@@ -263,8 +263,24 @@ for (const scene of document.querySelectorAll('[data-motion-scene]')) {
     toggle.toggleAttribute('data-playing', playing);
   }
 
+  // One rendition per visit, picked once from the layout, the screen and the connection:
+  // phones get 720x1280 (or a lighter file on slow links); wide layouts get 1600x900, or 1920x1080
+  // when the hero is drawn across at least ~1700 device pixels. All are fast-start H.264.
+  const chosen = {};
+  function pickSource() {
+    const kind = mobileLayout.matches ? 'phone' : 'wide';
+    if (chosen[kind] !== undefined) return chosen[kind];
+    const data = video.dataset;
+    const connection = navigator.connection;
+    const slow = connection && (/(^|-)2g$|^3g$/.test(connection.effectiveType || '') || connection.downlink < 1.5);
+    if (slow && data[`${kind}Lite`]) chosen[kind] = data[`${kind}Lite`];
+    else if (data[`${kind}Hd`] && scene.clientWidth * (window.devicePixelRatio || 1) >= 1700) chosen[kind] = data[`${kind}Hd`];
+    else chosen[kind] = data[kind];
+    return chosen[kind];
+  }
+
   function syncMotion() {
-    const source = mobileLayout.matches ? video.dataset.phone : video.dataset.wide;
+    const source = pickSource();
     if (reducedMotion.matches || navigator.connection?.saveData || !source) {
       video.pause();
       video.classList.remove('is-visible');
@@ -513,7 +529,7 @@ if (photoDialog && typeof photoDialog.showModal === 'function') {
     slideAnimation?.cancel();
     dialogImage.src = photo.href;
     dialogImage.alt = photo.querySelector('img').alt;
-    dialogCaption.textContent = photo.closest('figure').querySelector('figcaption').textContent;
+    dialogCaption.textContent = photo.querySelector('img')?.alt || photo.closest('figure').querySelector('figcaption').textContent;
     if (!direction || reducedMotion.matches || typeof dialogImage.animate !== 'function') return;
     dialogImage.decode().then(() => {
       if (version !== photoVersion || !photoDialog.open || reducedMotion.matches) return;

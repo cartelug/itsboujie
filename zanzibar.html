@@ -19,8 +19,10 @@
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="chapters.css?v=footage-archive">
   <link rel="stylesheet" href="studio.css?v=zanzibar-film">
-  <script src="site.js?v=shule1" defer></script>
+  <script src="site.js?v=r12" defer></script>
   <link rel="stylesheet" href="release.css?v=shule1">
+  <link rel="stylesheet" href="ui.css?v=r12">
+  <script src="choreography.js?v=r12" defer></script>
 </head>
 <body id="top" class="zanzibar-page" data-page-name="Zanzibar">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,17 +40,17 @@
         <span>Boujie Black</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
-        <svg class="menu-toggle__symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="menu-toggle__lines" d="M5 8h14M5 12h14M5 16h14"/><path class="menu-toggle__close" d="m6 6 12 12M18 6 6 18"/></svg>
+        <svg class="icon menu-toggle__symbol" aria-hidden="true" focusable="false"><use class="menu-toggle__lines" href="assets/icons.svg#i-menu"/><use class="menu-toggle__close" href="assets/icons.svg#i-close"/></svg>
         <span>Menu</span>
       </button>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="music.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17V6l11-2v11M9 17c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></svg>Music</a>
-        <a href="zanzibar.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17h18l-3 4H6l-3-4Zm10-14v11m-2-9-6 9h6m4-7 5 7h-5"/></svg>Zanzibar</a>
-        <a href="challenge.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7c3-4 6 4 9 0s6-4 9 0M3 12c3-4 6 4 9 0s6-4 9 0M3 17c3-4 6 4 9 0s6-4 9 0"/></svg>Challenge</a>
-        <a href="zanzashule.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6l6 3 6-3v-6"/></svg>Shule</a>
-        <a href="gallery.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>Gallery</a>
-        <a href="films.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 5 4-5 4Z"/></svg>Films</a>
-        <a class="nav-join" href="community.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Community</a>
+        <a href="music.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-record"/></svg>Music</a>
+        <a href="zanzibar.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-boat"/></svg>Zanzibar</a>
+        <a href="challenge.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-footsteps"/></svg>Challenge</a>
+        <a href="zanzashule.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-school"/></svg>Shule</a>
+        <a href="gallery.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-gallery"/></svg>Gallery</a>
+        <a href="films.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-film"/></svg>Films</a>
+        <a class="nav-join" href="community.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-people"/></svg>Community</a>
       </nav>
     </div>
   </header>
@@ -67,7 +69,7 @@
       <button class="motion-toggle" type="button" aria-label="Pause Zanzibar background motion" data-motion-toggle data-scene-name="Zanzibar" hidden></button>
     </section>
 
-    <section class="section-wrap chapter-story" id="stone-town" aria-labelledby="stone-town-heading">
+    <section class="section-wrap chapter-story" id="stone-town" data-route-stop data-route-label="Stone Town" data-route-icon="door" aria-labelledby="stone-town-heading">
       <div class="chapter-story__copy">
         <h2 id="stone-town-heading">Through <em>Stone Town.</em></h2>
         <p>The Old Fort, carved doors and narrow market lanes trace Stone Town’s history as a Swahili port on Unguja. The town grew through centuries of exchange across the Indian Ocean.</p>
@@ -80,7 +82,7 @@
       </div>
     </section>
 
-    <section class="journal-band journal-band--coast" aria-labelledby="coast-heading" data-motion-scene>
+    <section class="journal-band journal-band--coast" id="seawall" data-route-stop data-route-label="The seawall" data-route-icon="tide" aria-labelledby="coast-heading" data-motion-scene>
       <div class="scenic-media">
         <picture><img src="assets/gallery/156.webp" width="864" height="1536" alt="Fishing boats outside the seawall" loading="lazy" decoding="async"></picture>
         <video class="scenic-media__video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-wide="assets/edition/seawall-loop.mp4" data-phone="assets/edition/seawall-loop.mp4"></video>
@@ -93,22 +95,22 @@
       <button class="motion-toggle" type="button" aria-label="Pause seawall background motion" data-motion-toggle data-scene-name="seawall" hidden></button>
     </section>
 
-    <section class="section-wrap route-collection chapter-related">
+    <section class="section-wrap route-collection chapter-related" id="kendwa" data-route-stop data-route-label="Kendwa" data-route-icon="palm">
       <h2>More from Zanzibar</h2>
       <div class="journey-grid">
         <a class="journey-card " href="gallery.html?view=night#photos">
           <picture><img src="assets/edition/bonfire.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
-          <span class="journey-card__copy"><strong>After dark</strong><span>Firelight and beach nights.</span></span>
-          <span class="journey-card__arrow" aria-hidden="true">↗</span>
+          <span class="journey-card__copy"><svg class="icon journey-card__motif" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-gallery"/></svg><strong>After dark</strong><span>Firelight and beach nights.</span></span>
+          <span class="journey-card__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"/></svg></span>
         </a>
         <a class="journey-card " href="films.html#kendwa">
           <picture><img src="assets/edition/kendwa.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
-          <span class="journey-card__copy"><strong>On the sand at Kendwa</strong><span>Watch the acrobats from the beach.</span></span>
-          <span class="journey-card__arrow" aria-hidden="true">↗</span>
+          <span class="journey-card__copy"><svg class="icon journey-card__motif" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-film"/></svg><strong>On the sand at Kendwa</strong><span>Watch the acrobats from the beach.</span></span>
+          <span class="journey-card__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"/></svg></span>
         </a>
       </div>
     </section>
-    <section class="section-wrap footage-panel" aria-labelledby="footage-panel-title">
+    <section class="section-wrap footage-panel" id="by-water" data-route-stop data-route-label="By the water" data-route-icon="boat" aria-labelledby="footage-panel-title">
       <div class="footage-panel__heading">
         <h2 id="footage-panel-title">In the lanes and <em>by the water.</em></h2>
         <a class="button button--outline" href="films.html#watch">Explore more Zanzibar clips</a>
@@ -117,7 +119,7 @@
         <article class="film-card">
           <a class="film-card__poster" href="assets/archive/carved-doorways.mp4" data-film="carved-doorways" data-film-title="Between carved doorways" aria-label="Play Between carved doorways">
             <img src="assets/archive/carved-doorways-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Stone Town &amp; streets</p>
@@ -126,7 +128,7 @@
         <article class="film-card">
           <a class="film-card__poster" href="assets/archive/palm-garden.mp4" data-film="palm-garden" data-film-title="Across the palm garden" aria-label="Play Across the palm garden">
             <img src="assets/archive/palm-garden-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:06</span>
           </a>
           <p>Coast &amp; water</p>
@@ -135,7 +137,7 @@
         <article class="film-card">
           <a class="film-card__poster" href="assets/archive/pavilion-and-water.mp4" data-film="pavilion-and-water" data-film-title="From the pavilion to the water" aria-label="Play From the pavilion to the water">
             <img src="assets/archive/pavilion-and-water-thumb.webp" width="259" height="460" alt="" loading="lazy" decoding="async">
-            <span class="film-card__play" aria-hidden="true"></span>
+            <span class="film-card__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg></span>
             <span class="film-card__duration" aria-hidden="true">0:05</span>
           </a>
           <p>Coast &amp; water</p>
@@ -146,21 +148,21 @@
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/timber-lane.webp" aria-label="Enlarge Under the timber supports" data-photo data-photo-group="field-notes">
             <img src="assets/archive/timber-lane-thumb.webp" width="259" height="460" alt="Under the timber supports" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Under the timber supports</figcaption>
         </figure>
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/handmade-jewelry.webp" aria-label="Enlarge Looking along the jewelry display" data-photo data-photo-group="field-notes">
             <img src="assets/archive/handmade-jewelry-thumb.webp" width="460" height="259" alt="Looking along the jewelry display" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>Looking along the jewelry display</figcaption>
         </figure>
         <figure class="gallery-card">
           <a class="photo-link" href="assets/archive/shaded-waterfront.webp" aria-label="Enlarge A shaded table by the water" data-photo data-photo-group="field-notes">
             <img src="assets/archive/shaded-waterfront-thumb.webp" width="259" height="460" alt="A shaded table by the water" loading="lazy" decoding="async">
-            <span class="photo-link__icon" aria-hidden="true"><span></span></span>
+            <span class="photo-link__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-expand"/></svg></span>
           </a>
           <figcaption>A shaded table by the water</figcaption>
         </figure>
@@ -169,23 +171,23 @@
     <dialog class="film-dialog" aria-labelledby="film-dialog-title">
       <div class="film-dialog__bar">
         <h2 id="film-dialog-title"></h2>
-        <form method="dialog"><button type="submit" class="button button--outline" autofocus>Close</button></form>
+        <form method="dialog"><button type="submit" class="button button--outline button--icon" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"/></svg><span>Close</span></button></form>
       </div>
       <video controls playsinline preload="none" aria-label="Silent Zanzibar footage"></video>
-      <p role="status" hidden data-film-error>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
+      <p role="status" hidden data-film-error><svg class="icon icon--inline" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-replay"/></svg>Couldn’t play this clip. <a data-film-fallback href="films.html#watch">Open the video file</a>.</p>
     </dialog>
-  <section class="section-wrap action-section"><div><h2>After the <em>Nungwi fire.</em></h2></div><div><p>After the 21 November 2026 fire, Boujie visited six shopkeepers in Nungwi and gave each an envelope of cash to help with recovery.</p><div class="chapter-actions"><a class="button button--gold" href="https://www.youtube.com/watch?v=iFdgf0VOYNc">Watch the visit</a><a class="button button--outline" href="https://tanzaniadailytimes.com/article/958926561-dc-artist-boujie-black-gives-relief-to-nungwi-shop-owners-after-zanzibar-fire">Read the report</a></div></div></section></main>
+  <section class="section-wrap action-section" id="nungwi" data-route-stop data-route-label="Nungwi" data-route-icon="sun"><div><h2>After the <em>Nungwi fire.</em></h2><ul class="report-facts"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-pin"/></svg><span>Nungwi, northern Unguja</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-calendar"/></svg><span>Fire on 21 November 2026</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-people"/></svg><span>Six shopkeepers visited</span></li></ul></div><div><p>After the 21 November 2026 fire, Boujie visited six shopkeepers in Nungwi and gave each an envelope of cash to help with recovery.</p><div class="chapter-actions"><a class="button button--gold" href="https://www.youtube.com/watch?v=iFdgf0VOYNc"><svg class="icon icon--lead" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play-fill"/></svg>Watch the visit</a><a class="button button--outline" href="https://tanzaniadailytimes.com/article/958926561-dc-artist-boujie-black-gives-relief-to-nungwi-shop-owners-after-zanzibar-fire">Read the report<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a></div></div></section></main>
 
   <dialog class="photo-dialog" aria-labelledby="photo-caption">
     <div class="photo-dialog__inner">
       <div class="photo-dialog__bar">
         <p id="photo-caption" aria-live="polite"></p>
-        <form method="dialog"><button class="button button--outline" autofocus>Close</button></form>
+        <form method="dialog"><button class="button button--outline button--icon" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"/></svg><span>Close</span></button></form>
       </div>
       <img alt="">
       <div class="photo-dialog__controls" aria-label="Photo navigation" role="group">
-        <button class="button button--outline" type="button" data-direction="-1">Previous photo</button>
-        <button class="button button--outline" type="button" data-direction="1">Next photo</button>
+        <button class="button button--outline button--icon" type="button" data-direction="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-previous"/></svg><span>Previous photo</span></button>
+        <button class="button button--outline button--icon button--trail" type="button" data-direction="1"><span>Next photo</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-next"/></svg></button>
       </div>
     </div>
   </dialog>
@@ -198,9 +200,9 @@
           <span>Boujie Black</span>
         </a>
         <nav aria-label="Social and contact">
-          <a href="https://www.instagram.com/boujieblack1/">Instagram</a>
-          <a href="https://www.tiktok.com/@boujie.black">TikTok</a>
-          <a href="mailto:boujieblack@itsboujie.com">Contact</a>
+          <a href="https://www.instagram.com/boujieblack1/">Instagram<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://www.tiktok.com/@boujie.black">TikTok<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="mailto:boujieblack@itsboujie.com"><svg class="icon icon--lead" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-envelope"/></svg>Contact</a>
         </nav>
       </div>
       <nav class="footer-pages" aria-label="Explore ItsBoujie">
@@ -217,9 +219,9 @@
       <div class="site-footer__utility">
         <small>© 2026 Boujie Black</small>
         <nav aria-label="Member links">
-          <a href="https://itsboujie.com/members/">Members</a>
-          <a href="https://itsboujie.com/register/">Create a profile</a>
-          <a href="https://itsboujie.com/wp-login.php?redirect_to=https%3A%2F%2Fitsboujie.com%2F">Log in</a>
+          <a href="https://itsboujie.com/members/">Members<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://itsboujie.com/register/">Create a profile<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
+          <a href="https://itsboujie.com/wp-login.php?redirect_to=https%3A%2F%2Fitsboujie.com%2F">Log in<svg class="icon icon--trail" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"/></svg></a>
           <button class="text-button" type="button" id="replay-intro" hidden>Replay intro</button>
         </nav>
       </div>

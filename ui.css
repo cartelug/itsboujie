@@ -1,0 +1,292 @@
+/* ItsBoujie release r12: symbol system, type scale and page choreography.
+   Loads after the page styles. Everything here is readable without JavaScript:
+   hidden "before" states only apply to elements choreography.js has marked. */
+
+/* ---------- Symbols ---------- */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  vertical-align: -.22em;
+}
+.icon--lead { margin-inline-end: .5em; }
+.icon--trail { width: .95em; height: .95em; margin-inline-start: .38em; opacity: .78; vertical-align: -.12em; }
+.icon--inline { width: 1.1em; height: 1.1em; margin-inline-end: .4em; }
+.button .icon { width: 1.15rem; height: 1.15rem; }
+.button--icon { gap: .5rem; }
+.button--icon .icon { stroke-width: 1.8; }
+
+.site-nav a .icon { stroke-width: 1.6; }
+@media (min-width: 821px) {
+  .site-nav .nav-join .icon { display: block; width: 1.15rem; height: 1.15rem; margin-inline-end: .5rem; }
+}
+.menu-toggle__symbol.icon { fill: none; stroke-width: 1.5; }
+
+.journey-card__motif { display: block; width: clamp(1.4rem, 2.2vw, 1.9rem); height: auto; aspect-ratio: 1; margin-bottom: .3rem; color: var(--gold-light, #ffdaa3); stroke-width: 1.55; }
+.journey-card__arrow { display: grid; place-items: center; }
+.journey-card__arrow .icon { width: 1.1rem; height: 1.1rem; stroke-width: 1.8; rotate: -45deg; transition: translate 260ms var(--ease-enter, ease), rotate 260ms var(--ease-enter, ease); }
+.journey-card:is(:hover, :focus-visible) .journey-card__arrow .icon { rotate: 0deg; translate: .12rem 0; }
+
+.film-card__play::before { content: none !important; }
+.film-card__play { display: grid; place-items: center; }
+.film-card__play .icon { width: 1.05rem; height: 1.05rem; margin-inline-start: .14rem; color: var(--ivory); }
+.photo-link__icon .icon { width: 1.05rem; height: 1.05rem; stroke-width: 1.8; }
+.gallery-filters button { display: inline-flex; align-items: center; gap: .42rem; }
+.gallery-filters button .icon { width: 1.05rem; height: 1.05rem; stroke-width: 1.6; opacity: .85; }
+.gallery-filters button[aria-pressed="true"] .icon { opacity: 1; stroke-width: 1.9; }
+.site-footer .icon--trail { width: .78em; height: .78em; }
+.site-footer .icon--lead { width: 1.05em; height: 1.05em; margin-inline-end: .4em; }
+.download .icon { width: 1.1rem; height: 1.1rem; }
+.film-controls .button { gap: .45rem; }
+.film-controls .icon { width: 1.1rem; height: 1.1rem; stroke-width: 1.8; }
+.film-dialog [data-film-error] { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
+.film-dialog [data-film-error][hidden] { display: none; }
+
+.step-list li { padding-inline-end: 2.6rem; }
+.step-list__icon { position: absolute; top: 1.05rem; right: 0; width: 1.6rem; height: 1.6rem; color: var(--chapter-gold, var(--gold)); stroke-width: 1.55; }
+.school-dates__icon { display: block; width: 1.35rem; height: 1.35rem; margin-bottom: .35rem; color: #f8d57f; }
+.connect-list a { position: relative; padding-inline-start: 2.6rem; }
+.connect-list__icon { position: absolute; left: 0; top: 50%; width: 1.5rem; height: 1.5rem; translate: 0 -50%; color: var(--chapter-gold, var(--gold)); transition: translate 260ms var(--ease-enter, ease), color 200ms; }
+.connect-list a:is(:hover, :focus-visible) .connect-list__icon { translate: .2rem -50%; color: var(--gold-light); }
+
+/* Stream button waveform and transport states */
+.hero__soundwaves { width: 1.45rem; height: 1.45rem; stroke-width: 2; }
+.wave-bar { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Type scale ---------- */
+:root {
+  --text-meta: clamp(.78rem, .74rem + .18vw, .88rem);
+  --text-caption: clamp(.92rem, .86rem + .3vw, 1.12rem);
+  --text-body: clamp(1rem, .96rem + .2vw, 1.12rem);
+  --text-lead: clamp(1.06rem, .98rem + .45vw, 1.4rem);
+  --text-control: clamp(.88rem, .85rem + .12vw, .95rem);
+  --title-chapter: clamp(2.15rem, 1.45rem + 3.4vw, 5.1rem);
+  --title-page: clamp(2.6rem, 1.55rem + 5.6vw, 7.6rem);
+  --measure: 60ch;
+}
+body { font-size: var(--text-body); line-height: 1.58; text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+main p { max-width: var(--measure); }
+.route-collection h2, .chapter-story h2, .journal-band h2, .action-section h2, .films-heading h2,
+.gallery-section h2, .art-section h2, .footage-panel h2, .round-section h2 { font-size: var(--title-chapter); line-height: 1.02; }
+.chapter-hero h1, .music-lead h1, .gallery-intro h1 { font-size: var(--title-page); line-height: .95; }
+.chapter-hero p, .gallery-intro p, .music-lead__note { font-size: var(--text-lead); line-height: 1.42; }
+.button, .gallery-filters button, .site-nav a:not(.nav-join) { font-size: var(--text-control); }
+.film-card > p, .gallery-status, .release__label, .school-date, .site-footer__utility { font-size: var(--text-meta); }
+.gallery-card figcaption, .art-film figcaption, .art-contact figcaption { font-size: var(--text-caption); }
+.film-card h3 { font-size: clamp(1.05rem, .9rem + .75vw, 1.6rem); overflow-wrap: break-word; hyphens: manual; }
+.film-dialog h2 { font-size: clamp(1.05rem, .95rem + .6vw, 1.5rem); line-height: 1.2; overflow-wrap: break-word; }
+/* Deliberate breaks: "Fly With Me / To Zanza", "#Zanza / Challenge.", "Zanza / Shule." */
+.music-lead h1 { white-space: normal; }
+.music-lead h1 em { display: block; white-space: nowrap; }
+.chapter-hero--challenge h1, .school-lead h1 { overflow-wrap: normal; word-break: keep-all; }
+.chapter-hero--challenge h1 em, .school-lead h1 em { display: inline-block; }
+.school-dates strong, .step-list strong, .judging-bars strong { font-variant-numeric: tabular-nums lining-nums; }
+.step-list a, .connect-list span, .school a[href^="mailto"] { overflow-wrap: anywhere; }
+[lang="sw"] { hyphens: manual; }
+
+/* ---------- Challenge: step motif and round timeline ---------- */
+.step-motif { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: .7rem; color: var(--chapter-gold, var(--gold)); font-size: var(--text-meta); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.step-motif__icon { width: 1.7rem; height: 1.7rem; stroke-width: 1.6; }
+.round-section { padding-block: clamp(2.2rem, 5vw, 5rem); }
+.round-section__heading { display: grid; gap: .55rem; max-width: 40rem; margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+.round-section__icon { width: 1.9rem; height: 1.9rem; color: var(--chapter-gold, var(--gold)); }
+.round-section__heading p { color: var(--chapter-foam, var(--soft)); }
+.round-timeline { --progress: 0; position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.round-timeline::before, .round-timeline::after { content: ""; position: absolute; top: .62rem; left: .62rem; right: .62rem; height: 2px; border-radius: 2px; background: #c9dfdf30; }
+.round-timeline::after { background: linear-gradient(90deg, #18a88a, var(--gold)); transform: scaleX(var(--progress)); transform-origin: left; transition: transform 900ms var(--ease-enter, ease); }
+.round-timeline li { position: relative; z-index: 1; display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.round-timeline__dot { width: 1.25rem; height: 1.25rem; border: 2px solid #c9dfdf70; border-radius: 50%; background: var(--ink); transition: background-color 300ms, border-color 300ms, scale 300ms; }
+.round-timeline strong { font-size: var(--text-control); line-height: 1.15; }
+.round-timeline span:last-child { color: var(--chapter-foam, var(--soft)); font-size: var(--text-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.round-timeline li.is-past .round-timeline__dot { border-color: #18a88a; background: #18a88a; }
+.round-timeline li.is-current .round-timeline__dot { border-color: var(--gold); background: var(--gold); scale: 1.18; box-shadow: 0 0 0 .35rem #edbd8030; }
+.round-timeline li.is-current strong::after { content: " · now"; color: var(--gold); }
+.round-timeline__final .round-timeline__dot, .round-timeline__winner .round-timeline__dot { border-radius: .3rem; }
+
+/* ---------- Zanza Shule: judging and prizes ---------- */
+.judging-bars { display: grid; gap: .65rem; max-width: 30rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.judging-bars li { --fill: calc(var(--share) / 30); position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: .55rem .8rem; border-radius: .35rem; overflow: hidden; isolation: isolate; }
+.judging-bars li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #14574acc, #114055aa); transform: scaleX(var(--fill)); transform-origin: left; transition: transform 700ms var(--ease-enter, ease) var(--delay, 0ms); }
+.judging-bars span { font-size: var(--text-caption); }
+
+/* ---------- Zanzibar: route progress and Nungwi report ---------- */
+.route-progress { position: sticky; z-index: 4; top: var(--header-height); display: flex; justify-content: center; padding: .55rem var(--edge); background: linear-gradient(180deg, #07171de8, #07171d00); pointer-events: none; }
+.route-progress ol { --step: 0; --steps: 5; position: relative; display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); width: min(100%, 46rem); margin: 0; padding: 0; list-style: none; pointer-events: auto; }
+.route-progress ol::before, .route-progress ol::after { content: ""; position: absolute; top: 1.15rem; left: 10%; right: 10%; height: 2px; background: #faf0df2e; }
+.route-progress ol::after { background: linear-gradient(90deg, #18a88a, var(--gold), #69c8eb); transform: scaleX(calc(var(--step) / (var(--steps) - 1))); transform-origin: left; transition: transform 620ms var(--ease-enter, ease); }
+.route-progress a { position: relative; z-index: 1; display: grid; justify-items: center; gap: .2rem; min-height: 2.75rem; color: var(--soft); font-size: var(--text-meta); text-decoration: none; text-align: center; }
+.route-progress .icon { width: 2.3rem; height: 2.3rem; padding: .45rem; border: 1px solid #faf0df40; border-radius: 50%; background: var(--ink-deep); stroke-width: 1.6; transition: color 260ms, border-color 260ms, background-color 260ms, scale 260ms var(--ease-enter, ease); }
+.route-progress a.is-reached .icon { border-color: #18a88a; color: #9be0c8; }
+.route-progress a[aria-current="step"] { color: var(--ivory); }
+.route-progress a[aria-current="step"] .icon { border-color: var(--gold); background: var(--gold); color: var(--ink-deep); scale: 1.08; }
+.report-facts { display: grid; gap: .5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.report-facts li { display: flex; align-items: center; gap: .65rem; color: var(--chapter-foam, var(--soft)); }
+.report-facts .icon { width: 1.4rem; height: 1.4rem; color: var(--gold); }
+#nungwi { position: relative; border-top: 1px solid #edbd8040; background: radial-gradient(ellipse 70% 90% at 0% 0%, #78503e3a, transparent 70%); }
+#nungwi h2 em { display: block; }
+.chapter-story__pictures { max-width: 38rem; justify-self: end; width: 100%; }
+.chapter-story__pictures picture:nth-child(2) { position: relative; z-index: 1; margin-inline-start: -12%; margin-top: 14%; box-shadow: -1.2rem 1.2rem 2.4rem #03101580; border-radius: .3rem; }
+.chapter-story__pictures picture:nth-child(2)::before { content: ""; position: absolute; inset: 0; border-radius: .3rem; background: linear-gradient(200deg, #edbd8024, transparent 45%, #0b273055); pointer-events: none; }
+
+/* ---------- Music: playback-true record and waveform ---------- */
+.release-player__track { display: grid; gap: .1rem; }
+.release-player__wave { display: block; width: 100%; height: 1.2rem; color: var(--gold); stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; opacity: .55; transition: opacity 240ms; }
+.release-player__wave .wave-bar { transform: scaleY(var(--level, .3)); transition: transform 90ms linear; }
+.audio-playing .release-player__wave { opacity: 1; }
+.audio-buffering .release-player__wave { animation: buffering-pulse 900ms ease-in-out infinite alternate; }
+.audio-buffering .release-player__toggle, .audio-buffering .preview-toggle { cursor: progress; }
+.music-lead .release__cover::before { animation: none !important; transform: rotate(var(--record-turn, 0deg)) translateX(var(--record-out, 0%)); }
+.index-page .hero__actions .button--gold::before { animation: none !important; transform: translateY(-50%) rotate(var(--record-turn, 0deg)) scale(var(--record-press, 1)); transition: scale 80ms; }
+.index-page .hero__actions .button--gold:active::before { --record-press: .9; }
+.audio-buffering .index-page .hero__actions .button--gold::before, .index-page.audio-buffering .hero__actions .button--gold::before { box-shadow: 0 0 0 2px #10221e40; animation: buffering-pulse 900ms ease-in-out infinite alternate !important; }
+.preview-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes buffering-pulse { from { opacity: .45; } to { opacity: 1; } }
+
+/* ---------- Films and Gallery: continuity layers ---------- */
+.flip-layer { position: fixed; z-index: 30; margin: 0; object-fit: cover; pointer-events: none; border-radius: .7rem; box-shadow: 0 1.5rem 3rem #0009; will-change: transform, opacity; }
+.film-dialog.is-loading video { background: radial-gradient(circle, #edbd8018 0 30%, transparent 31%) center/4rem 4rem no-repeat, #000; }
+.film-dialog .film-state { display: inline-flex; align-items: center; gap: .4rem; color: var(--soft); font-size: var(--text-meta); }
+.film-dialog .film-state .icon { width: 1rem; height: 1rem; }
+
+/* ---------- Choreography (desktop first) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --rv-shift: 1.6rem; --rv-dur: 640ms; --rv-step: 70ms; }
+
+  .motion-ready [data-rv]:not(.is-in) { opacity: 0; translate: 0 var(--rv-shift); }
+  .motion-ready [data-rv] { transition: opacity var(--rv-dur) var(--ease-enter), translate calc(var(--rv-dur) + 60ms) var(--ease-enter), clip-path calc(var(--rv-dur) + 140ms) var(--ease-enter); transition-delay: calc(var(--rv-i, 0) * var(--rv-step)); }
+
+  /* Imagery before copy: cards open their picture, then the words settle. */
+  .motion-ready .journey-card[data-rv] { translate: none; opacity: 1; }
+  .motion-ready .journey-card[data-rv]:not(.is-in) picture { clip-path: inset(100% 0 0 0 round .3rem); }
+  .motion-ready .journey-card[data-rv] picture { transition: clip-path 760ms var(--ease-enter) calc(var(--rv-i, 0) * var(--rv-step)); }
+  .motion-ready .journey-card[data-rv]:not(.is-in) .journey-card__copy, .motion-ready .journey-card[data-rv]:not(.is-in) .journey-card__arrow { opacity: 0; translate: 0 .9rem; }
+  .motion-ready .journey-card[data-rv] :is(.journey-card__copy, .journey-card__arrow) { transition: opacity 520ms var(--ease-enter), translate 560ms var(--ease-enter); transition-delay: calc(var(--rv-i, 0) * var(--rv-step) + 260ms); }
+
+  /* Print reveal for campaign art and gallery stills. */
+  .motion-ready [data-rv="print"]:not(.is-in) { opacity: 1; translate: 0 .5rem; clip-path: inset(0 0 100% 0); }
+  .motion-ready [data-rv="print"].is-in { clip-path: inset(0 0 0 0); }
+
+  /* Steps: each step lands, then its connector draws to the next action. */
+  .step-list li { --line: 0; }
+  .step-list li::after { content: ""; position: absolute; left: 1.2rem; top: 3.5rem; bottom: -0.9rem; width: 1px; background: linear-gradient(#edbd80b0, #edbd8020); transform: scaleY(var(--line)); transform-origin: top; transition: transform 520ms var(--ease-enter) calc(var(--rv-i, 0) * var(--rv-step) + 380ms); }
+  .step-list li:last-child::after { content: none; }
+  .step-list li.is-in { --line: 1; }
+  .step-list li[data-rv]:not(.is-in)::before { scale: .6; opacity: 0; }
+  .step-list li::before { transition: scale 420ms var(--ease-enter) calc(var(--rv-i, 0) * var(--rv-step) + 120ms), opacity 300ms calc(var(--rv-i, 0) * var(--rv-step) + 120ms); }
+  .step-list li:is(:hover, :focus-within) .step-list__icon { translate: 0 -2px; }
+  .step-list__icon { transition: translate 220ms var(--ease-enter); }
+
+  .judging-bars[data-rv]:not(.is-in) li::before { transform: scaleX(0); }
+  .judging-bars li:nth-child(2) { --delay: 90ms; } .judging-bars li:nth-child(3) { --delay: 180ms; } .judging-bars li:nth-child(4) { --delay: 270ms; }
+  .round-timeline[data-rv]:not(.is-in) { --progress: 0 !important; }
+  .round-timeline[data-rv] li { transition: opacity 420ms var(--ease-enter), translate 460ms var(--ease-enter); transition-delay: calc(var(--li, 0) * 55ms); }
+  .round-timeline[data-rv]:not(.is-in) li { opacity: 0; translate: 0 .6rem; }
+  .round-timeline[data-rv]:not(.is-in) { opacity: 1; translate: none; }
+
+  /* Step motif: the two feet alternate once on entry, again on hover. */
+  .step-motif__icon { animation: step-in 900ms var(--ease-enter) 300ms both; }
+  .step-motif:hover .step-motif__icon { animation: step-in 700ms var(--ease-enter); }
+  @keyframes step-in { 0% { opacity: 0; translate: -.4rem .3rem; rotate: -8deg; } 45% { opacity: 1; translate: .15rem -.15rem; rotate: 5deg; } 100% { translate: 0 0; rotate: 0deg; } }
+
+  /* Stream: the waveform answers; Play: the record centre compresses. */
+  .hero__actions .button--outline .wave-bar { transition: transform 260ms var(--ease-enter); }
+  .hero__actions .button--outline:is(:hover, :focus-visible) .wave-bar:nth-child(odd) { transform: scaleY(1.35); }
+  .hero__actions .button--outline:is(:hover, :focus-visible) .wave-bar:nth-child(even) { transform: scaleY(.7); }
+  .hero__actions .button--outline:active .wave-bar { transform: scaleY(.4); transition-duration: 80ms; }
+  .audio-playing .hero__actions .button--outline .wave-bar { animation: wave-idle 1.1s ease-in-out infinite alternate; animation-delay: calc(var(--n, 0) * -.22s); }
+  .wave-bar:nth-child(2) { --n: 1; } .wave-bar:nth-child(3) { --n: 2; } .wave-bar:nth-child(4) { --n: 3; } .wave-bar:nth-child(5) { --n: 4; }
+  @keyframes wave-idle { from { transform: scaleY(.55); } to { transform: scaleY(1.15); } }
+
+  /* Music: the sleeve opens and the record slides out once. */
+  .motion-ready .music-lead .release__cover::before { transition: transform 900ms cubic-bezier(.2, .8, .2, 1); }
+  .motion-ready .music-lead:not(.sleeve-open) .release__cover::before { --record-out: -42%; }
+  .motion-ready .music-lead:not(.sleeve-open) .release__art { translate: 0 .5rem; }
+  .music-lead .release__art { transition: translate 700ms var(--ease-enter); }
+  .platform-link img { transition: scale 220ms var(--ease-enter); }
+  .platform-link:is(:hover, :focus-visible) img { scale: 1.12; }
+
+  /* Route progress arrives with the page; the trace advances at chapter changes. */
+  .route-progress { animation: page-detail-in 520ms var(--ease-enter) 260ms both; }
+
+  /* Community and generic controls: tactile feedback. */
+  .connect-list a:active .connect-list__icon { scale: .9; }
+  .chapter-actions .button--gold .icon--lead { transition: translate 220ms var(--ease-enter); }
+  .chapter-actions .button--gold:is(:hover, :focus-visible) .icon--lead { translate: .12rem 0; }
+  .primary-glow { animation: primary-glow 1.4s var(--ease-enter) 1; }
+  @keyframes primary-glow { 0% { box-shadow: 0 0 0 0 #edbd8070; } 100% { box-shadow: 0 0 0 1rem #edbd8000; } }
+
+  /* Films: decoded posters arrive sharp; the screening-room stage dissolves. */
+  .motion-ready img[data-decode]:not(.is-decoded) { opacity: 0; }
+  .motion-ready img[data-decode] { transition: opacity 360ms ease-out; }
+  .film-dialog[open] .film-controls { animation: page-detail-in 360ms var(--ease-enter) 120ms both; }
+}
+
+/* ---------- Phone choreography ---------- */
+@media (prefers-reduced-motion: no-preference) and (max-width: 820px) {
+  :root { --rv-shift: .7rem; --rv-dur: 460ms; --rv-step: 50ms; }
+  .motion-ready .journey-card[data-rv] picture { transition-duration: 560ms; }
+  .motion-ready .journey-card[data-rv] :is(.journey-card__copy, .journey-card__arrow) { transition-delay: calc(var(--rv-i, 0) * var(--rv-step) + 160ms); }
+  .step-list li::after { transition-duration: 380ms; }
+  .motion-ready .music-lead:not(.sleeve-open) .release__cover::before { --record-out: -30%; }
+  /* Tap feedback replaces hover. */
+  .journey-card:active { scale: .985; transition: scale 90ms; }
+  .film-card__poster:active, .photo-link:active, .screening-choices button:active { scale: .97; transition: scale 90ms; }
+  .gallery-filters button:active { scale: .95; }
+  .journey-card:active .journey-card__arrow .icon { rotate: 0deg; translate: .12rem 0; }
+}
+
+@media (max-width: 820px) {
+  .route-progress { position: fixed; top: auto; bottom: max(.7rem, env(safe-area-inset-bottom)); left: auto; right: .55rem; padding: 0; background: none; }
+  .route-progress ol { grid-template-columns: 1fr; grid-template-rows: repeat(var(--steps), auto); width: auto; gap: .15rem; padding: .3rem; border-radius: 2rem; background: #07171dd9; box-shadow: 0 .4rem 1.2rem #0007; }
+  .route-progress ol::before, .route-progress ol::after { top: 1.4rem; bottom: 1.4rem; left: calc(50% - 1px); right: auto; width: 2px; height: auto; }
+  .route-progress ol::after { transform: scaleY(calc(var(--step) / (var(--steps) - 1))); transform-origin: top; }
+  .route-progress a { min-width: 2.75rem; min-height: 2.75rem; place-items: center; }
+  .route-progress a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .route-progress .icon { width: 2.1rem; height: 2.1rem; padding: .4rem; }
+  .route-progress.is-hidden { opacity: 0; pointer-events: none; }
+  .route-progress { transition: opacity 240ms; }
+  .round-timeline { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding-inline-start: .2rem; }
+  .round-timeline::before, .round-timeline::after { top: .62rem; bottom: .62rem; left: .6rem; right: auto; width: 2px; height: auto; }
+  .round-timeline::after { transform: scaleY(var(--progress)); transform-origin: top; }
+  .round-timeline li { grid-template-columns: 1.25rem 6.5rem minmax(0, 1fr); align-items: center; gap: .75rem; min-height: 2.2rem; }
+  .chapter-story__pictures { max-width: none; }
+  .chapter-story__pictures picture:nth-child(2) { margin-inline-start: -8%; margin-top: 10%; box-shadow: -.6rem .6rem 1.4rem #03101580; }
+  .step-list__icon { width: 1.35rem; height: 1.35rem; }
+  .judging-bars { max-width: none; }
+  .music-lead h1 em { white-space: normal; }
+}
+
+@media (max-width: 380px) {
+  .chapter-hero--challenge h1, .school-lead h1 { font-size: clamp(2.2rem, 11.4vw, 3rem); }
+  .round-timeline li { grid-template-columns: 1.25rem 5.4rem minmax(0, 1fr); }
+}
+
+/* Short viewports: keep the title, CTA and instructions on screen. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .route-progress { display: none; }
+}
+
+/* Reduced motion: final states, working controls, no layers. */
+@media (prefers-reduced-motion: reduce) {
+  .flip-layer { display: none; }
+  .round-timeline::after, .judging-bars li::before { transition: none; }
+}
+
+/* Gallery key frames that link to their film */
+.gallery-card__film { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; margin-left: .35em; color: var(--gold, #f2c14e); font-size: var(--text-meta); font-weight: 700; text-underline-offset: .2em; }
+.gallery-card__film .icon { width: 1em; height: 1em; }
+
+/* Zanza Shule: the phone lead started under the fixed header (68px) — clear it. */
+@media (max-width: 690px) { .school-lead { padding-top: calc(68px + 1.5rem); } }
+
+/* Challenge step motif: readable over the brightest hero frames, no awkward wrap on small phones. */
+.step-motif { padding: .3rem .7rem .3rem .45rem; border-radius: 2rem; background: #07171dc7; box-shadow: 0 .3rem 1rem #0005; }
+@media (max-width: 420px) { .step-motif { letter-spacing: .04em; gap: .4rem; } .step-motif__icon { width: 1.35rem; height: 1.35rem; } }
