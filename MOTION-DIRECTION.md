@@ -1,6 +1,6 @@
 # ItsBoujie — Zanzibar in motion
 
-Design the site as a musician’s field journal filmed in Zanzibar. Let the opening envelope handoff lead into real acts of making, moving and playing. Keep Boujie’s masked features clear. Carry the existing Spotify Mix lettering, warm ivory, brass and deep Indian Ocean blues across all eight pages.
+Design the site as a musician’s field journal filmed in Zanzibar. Let the opening envelope handoff lead into real acts of making, moving and playing. Keep Boujie’s masked features clear. Carry the Figtree lettering, warm ivory, brass and deep Indian Ocean blues across all eight pages.
 
 Give the homepage a small screening room. Make the selected scene large enough to study. Let a visitor move between four real moments by choosing a thumbnail, then play that exact clip. Let changing frames feel like advancing a contact sheet. Use an optical dissolve under half a second, a fixed image area and a clearly marked selection. Put the controls within thumb reach on a narrow phone.
 
